@@ -7,7 +7,7 @@ const link=(cls,text,url)=>{const a=el('a',cls,text);a.href=url;a.target='_blank
 function render(){const rows=DealCatalog.select(DEALS,category,input.value);grid.replaceChildren();for(const r of rows){
 if(!r.approvedAffiliate)continue;const card=el('article','find-card');
 const final=r.cash;
-const hasRef=Number.isSafeInteger(r.referencePrice)&&r.referencePrice>final;
+const hasRef=r.showOff!==false&&Number.isSafeInteger(r.referencePrice)&&r.referencePrice>final;
 const pct=hasRef?Math.round((1-final/r.referencePrice)*100):null;
 if(r.image){const wrap=el('div','photo-wrap');const img=el('img','find-photo');img.src=r.image;img.alt=r.title;img.loading='lazy';wrap.append(img);
 if(pct!==null&&pct>0){const badge=el('span','off-circle');badge.append(el('span','pct',pct+'%'),el('span','off','OFF'));badge.setAttribute('aria-label','通常価格より'+pct+'パーセント安い');wrap.append(badge)}
