@@ -1,0 +1,8 @@
+(function(){
+const section=document.querySelector('#product-finder'),grid=document.querySelector('#product-grid'),empty=document.querySelector('#product-empty'),input=document.querySelector('#product-search'),filters=[...document.querySelectorAll('[data-deal-category]')];
+if(!section||!grid||!empty||!input)return;let category='all';
+const yen=new Intl.NumberFormat('ja-JP');
+const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+function render(){const rows=DealCatalog.select(DEALS,category,input.value);grid.replaceChildren();for(const r of rows){if(!r.approvedAffiliate)continue;const card=el('article','find-card');if(r.image){const img=el('img','find-photo');img.src=r.image;img.alt=r.title;img.loading='lazy';card.append(img)}card.append(el('span','find-category',DealCatalog.CATEGORIES[r.category]),el('h3','',r.title),el('p','meta',r.size),el('div','find-price',yen.format(r.cash)+'円'),el('p','meta','税込'+yen.format(r.price)+'円＋送料'+yen.format(r.shipping)+'円'+(r.discount?'−値引'+yen.format(r.discount)+'円':'')+'／配送先：'+r.shippingRegion),el('p','meta',r.conditions),el('p','meta','確認：'+new Date(r.checkedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})));card.append(el('p','meta','掲載期限：'+new Date(r.expiresAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})));const a=el('a','btn sm','販売店で価格・在庫を確認');a.href=r.approvedAffiliate;a.target='_blank';a.rel='nofollow sponsored noopener';card.append(a);grid.append(card)}empty.hidden=rows.length!==0;}
+for(const b of filters)b.onclick=()=>{category=b.dataset.dealCategory;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()};input.addEventListener('input',render);render();setInterval(render,60000);
+})();
