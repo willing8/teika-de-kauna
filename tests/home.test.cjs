@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),H=require('../home.js'),data=require('../review-data.json').items;
+const now=Date.parse('2026-12-27T20:00:00+09:00'),select=(cat,q,s='recommended',n=now)=>H.select(data,cat,q,s,n,true);
+test('home preview contains six observed candidates',()=>assert.equal(select('all','').length,6));
+test('search and categories change shelf',()=>{assert.equal(select('all','ティッシュ')[0].price,4521);assert.equal(select('all','洗剤')[0].price,5876);assert.equal(select('pet','猫砂').length,2);assert.equal(select('loss','').length,2);assert.equal(select('all','存在しない').length,0)});
+test('only observed reference ratio, never actual unverified discount',()=>{assert.equal(select('all','半額').length,2);assert.ok(select('all','半額').every(r=>r.previewPercent===50));assert.equal(select('all','送料無料').length,0)});
+test('price order, review count, expired offer',()=>{assert.equal(select('pet','','price')[0].price,3190);assert.equal(select('food','','reviews')[0].reviews,10488);assert.equal(select('food','チョコ','recommended',Date.parse('2027-01-08T00:00:00+09:00')).length,0)});
+test('no preview records in production even with same query',()=>assert.equal(H.select(data,'all','','recommended',now,false).length,0));
+test('URL and search links preserve user query without fake tag',()=>{assert.deepEqual(H.intent('?q=猫砂&category=pet&sort=reviews'),{query:'猫砂',category:'pet',sort:'reviews'});let links=H.searchLinks('猫砂 5L');assert.equal(new URL(links.yahoo).searchParams.get('p'),'猫砂 5L');assert.ok(!links.rakuten.includes('afl'));assert.equal(H.https('javascript:alert(1)'),false)});
+test('total cash includes shipping, excludes points, rejects blank and invalid',()=>{assert.equal(H.total('2500','400','200'),2700);assert.equal(H.total('2500','','0'),null);assert.equal(H.total('1','2','3'),null);assert.equal(H.total('10','0','-1'),null);assert.equal(H.total('1.1','0','0'),null)});
