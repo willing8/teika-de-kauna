@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'), read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const read64=f=>'data:image/jpeg;base64,'+fs.readFileSync(path.join(root,f)).toString('base64');
+const data=JSON.parse(read('review-data.json'));
+const safe=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+const t=read('home-template.html');
+const replace=(s,token,v)=>s.replace(token,()=>v);
+let base=replace(t,'/*CATALOG*/',read('catalog.js'));
+base=replace(base,'/*HOME*/',read('home.js'));
+let release=replace(base,'/*CONFIG*/',safe({preview:false,items:[]}));
+fs.writeFileSync(path.join(root,'index.html'),release);
+if(!process.argv.includes("--preview"))process.exit(0);
+let preview=replace(base,'/*CONFIG*/',safe({preview:true,items:data.items,observedDate:data.observedDate}));
+preview=replace(preview,'src="hero.jpg"','src="'+read64(fs.existsSync(path.join(root,'hero-preview.jpg'))?'hero-preview.jpg':'hero.jpg')+'"');
+preview=replace(preview,'src="kitten.jpg"','src="'+read64(fs.existsSync(path.join(root,'kitten-preview.jpg'))?'kitten-preview.jpg':'kitten.jpg')+'"');
+fs.writeFileSync(path.join(root,'homepage-preview.html'),preview);
