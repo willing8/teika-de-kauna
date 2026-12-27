@@ -26,3 +26,10 @@ test('安い順・需要優先・広告で優遇しない',()=>{const a=item({id
 test('同一IDを重複表示しない',()=>assert.equal(C.select([item(),item()], 'all','',now).length,1));
 test('未承認の候補を公開しない',()=>assert.equal(C.select([item({evidenceChecked:false})], 'all','',now).length,0));
 test('利用条件・費用不正を拒否',()=>{assert.equal(C.evaluate(item({eligible:false}),now).ok,false);assert.equal(C.evaluate(item({discount:1300}),now).ok,false)});
+
+test('customer value rewards supported use and satisfaction, never unsupported scores',()=>{
+ const base=item({id:'a'}), verified={...base,id:'b',usageVerified:true,usageSource:'https://example.com/usage',usageCheckedAt:clock,usageScore:90,reviewVerified:true,reviewSource:'https://example.com/reviews',reviewCheckedAt:clock,rating:4.8,reviews:600};
+ const unsupported={...verified,id:'c',usageVerified:false,reviewVerified:false};
+ const rows=C.select([base,verified,unsupported],'all','',now);
+ assert.equal(rows[0].id,'b');assert.equal(rows.find(x=>x.id==='c').rank,rows.find(x=>x.id==='a').rank);
+});
