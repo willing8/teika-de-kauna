@@ -63,6 +63,6 @@ const DealCatalog=(()=>{
     });
   }
   function intent(search){const p=new URLSearchParams(search);const category=p.get('category');return {query:(p.get('q')||'').slice(0,120),category:Object.hasOwn(CATEGORIES,category)?category:'all',sort:['price','discount','new'].includes(p.get('sort'))?p.get('sort'):'recommended'};}
-  return Object.freeze({evaluate,select,intent,CATEGORIES});
+  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery});
 })();
 if(typeof module!=='undefined')module.exports=DealCatalog;
