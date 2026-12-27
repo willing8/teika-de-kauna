@@ -30,19 +30,31 @@ if(typeof document!=='undefined')(()=>{
  if(home){$('product-search').value=intent.query;$('product-sort').value=intent.sort;if(preview)$('preview-banner').hidden=false}
  function note(x){return el('p','integrated-note',x)}
  function card(r,featured=false,wake=false){
-   const article=el('article',featured?'medama-grid':wake?'card':'find-card card');if(wake)article.id='deal-'+encodeURIComponent(r.id);
+   const article=el('article',featured?'medama-grid deal-tile featured-tile':wake?'card deal-tile':'find-card card deal-tile');if(wake)article.id='deal-'+encodeURIComponent(r.id);
    const photo=el('div',featured?'medama-product-photo integrated-photo':'integrated-photo');
    const img=preview?r.previewImage:r.image;
    if(IntegratedDeals.https(img)){const pic=el('img');pic.src=img;pic.alt=r.title;pic.loading=featured?'eager':'lazy';pic.referrerPolicy='no-referrer';pic.addEventListener('error',()=>{pic.remove();photo.append(note('商品写真は販売ページで確認'))},{once:true});photo.append(pic)}else photo.append(note('商品写真は販売ページで確認'));
    const pct=preview?r.previewRatio:r.verifiedPercent;
    if(pct!==null&&pct!==undefined&&pct>0){const badge=el('span','integrated-badge');badge.append(el('strong','',pct+'%'),el('span','',preview?'表示価格比':'送料込OFF'));photo.append(badge)}
    const body=el('div','body');body.append(el(featured?'h3':'h3','',r.title),note(r.size));
-   body.append(el('p','integrated-cash',yen(preview?r.price:r.cash)+(preview?'（掲載価格）':'（送料込み）')));
-   if(preview){if(r.referencePrice&&r.referenceLabel)body.append(note(r.referenceLabel+'：'+yen(r.referencePrice)+'。送料込み比較ではありません。'));if(r.listedShipping)body.append(note(r.listedShipping));if(r.dispatch)body.append(note(r.dispatch));if(r.foodExpiry)body.append(note('賞味期限表示：'+date(r.foodExpiry)));body.append(note('候補・未受入／観測：'+date(r.observedAt)))}
-   else{if(r.verifiedPercent!==null)body.append(note(r.referenceLabel+'：'+yen(r.referencePrice)+'／'+yen(r.verifiedSavings)+'安い'));else body.append(note('比較根拠未確認・割引率なし'));body.append(note('商品 '+yen(r.price)+' ＋ 送料 '+yen(r.shipping)+' − 値引 '+yen(r.discount)),note(r.shippingRegion+'・'+r.conditions),note('確認：'+date(r.checkedAt)));if(r.discount>0)body.append(note(r.discountConditions));if(r.foodExpiry)body.append(note(r.foodExpiryType+'：'+date(r.foodExpiry)+'／到着見込み '+date(r.deliveryBy)))}
-   if(r.expiresAt)body.append(note('販売期限：'+date(r.expiresAt)));
+   const ref=preview?r.referencePrice:r.verifiedPercent!==null?r.referencePrice:null;
+   if(ref&&pct>0){const comp=el('p','compare-price');comp.append(el('span','',preview?'販売店表示参考：':'比較総額：'),el('s','',yen(ref)));body.append(comp)}
+   body.append(el('p','integrated-cash',yen(preview?r.price:r.cash)),el('p','price-context',preview?'掲載商品代・送料要確認':'税込・送料込み'));
+   if(!preview&&r.verifiedSavings>0)body.append(el('p','value-line',yen(r.verifiedSavings)+'お得'));
+   if(preview&&r.unitLabel)body.append(el('p','value-line',r.unitLabel));
+   if(preview&&Number.isFinite(r.rating)&&Number.isInteger(r.reviews)&&r.reviews>0)body.append(el('p','rating-line','★ '+r.rating.toFixed(2)+' / 5（'+r.reviews.toLocaleString('ja-JP')+'件・販売店表示）'));
+   if(!preview&&r.reviewVerified===true&&Number.isFinite(r.rating)&&r.rating>=0&&r.rating<=5&&Number.isInteger(r.reviews)&&r.reviews>0&&IntegratedDeals.https(r.reviewSource)&&Number.isFinite(Date.parse(r.reviewCheckedAt))&&Date.parse(r.reviewCheckedAt)<=Date.now()&&Date.now()-Date.parse(r.reviewCheckedAt)<86400000)body.append(el('p','rating-line','★ '+r.rating.toFixed(2)+' / 5（'+r.reviews.toLocaleString('ja-JP')+'件・販売店表示）'));
+   if(r.foodExpiry)body.append(el('p','value-line',(preview?'賞味期限表示':r.foodExpiryType)+'：'+new Date(r.foodExpiry).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'})));
+   if(!preview&&r.usage>0&&typeof r.usageLabel==='string'&&r.usageLabel.trim())body.append(el('p','value-line',r.usageLabel.slice(0,70)));
+   if(!preview&&r.discount>0)body.append(el('p','value-line','クーポン等の適用条件あり'));
+   if(preview)body.append(el('p','price-context','未受入候補・価格等要確認'));
+   const detail=el('details');detail.append(el('summary','','送料・条件・確認情報'));
+   if(preview){if(r.referencePrice&&r.referenceLabel)detail.append(note(r.referenceLabel+'：'+yen(r.referencePrice)+'。送料込み比較ではありません。'));if(r.listedShipping)detail.append(note(r.listedShipping));if(r.dispatch)detail.append(note(r.dispatch));if(r.foodExpiry)detail.append(note('賞味期限表示：'+date(r.foodExpiry)));detail.append(note('候補・未受入／観測：'+date(r.observedAt)))}
+   else{if(r.verifiedPercent!==null)detail.append(note(r.referenceLabel+'：'+yen(r.referencePrice)+'／'+yen(r.verifiedSavings)+'安い'));else detail.append(note('比較根拠未確認・割引率なし'));detail.append(note('商品 '+yen(r.price)+' ＋ 送料 '+yen(r.shipping)+' − 値引 '+yen(r.discount)),note(r.shippingRegion+'・'+r.conditions),note('確認：'+date(r.checkedAt)));if(r.discount>0)detail.append(note(r.discountConditions));if(r.foodExpiry)detail.append(note(r.foodExpiryType+'：'+date(r.foodExpiry)+'／到着見込み '+date(r.deliveryBy)))}
+   if(r.expiresAt)detail.append(note('販売期限：'+date(r.expiresAt)));
+   if(!preview){const a=el('a','find-link','確認根拠');a.href=r.source;a.rel='noopener noreferrer';a.target='_blank';detail.append(a)}
+   body.append(detail);
    const link=IntegratedDeals.href(r,preview);if(link){const a=el('a','btn sm',link.ad?'販売ページへ（PR）':'販売ページで確認');a.href=link.url;a.rel=link.ad?'nofollow sponsored noopener noreferrer':'noopener noreferrer';a.target='_blank';body.append(a)}
-   if(!preview){const a=el('a','find-link','確認根拠');a.href=r.source;a.rel='noopener noreferrer';a.target='_blank';body.append(a)}
    article.append(photo,body);return article;
  }
  function message(){return state==='loading'?'読み込み中…':state==='error'?'更新情報を取得できません。有効な確認情報のみ表示しています。':'現在、条件を確認できた商品はありません。販売店検索やクーポンをご利用ください。'}
@@ -62,7 +74,7 @@ if(typeof document!=='undefined')(()=>{
    const now=Date.now(),model=IntegratedDeals.plan(data,now,preview,intent.category,intent.query,intent.sort);
    if(home){
      $('medama-product').replaceChildren(...(model.feature?[card(model.feature,true)]:[]));$('medama-empty').hidden=!!model.feature;$('medama-empty').textContent=message();
-     $('related-products').replaceChildren(...model.related.map(r=>card(r)));$('related-empty').hidden=model.related.length>0;$('related-empty').textContent=message();
+     $('related-products').replaceChildren(...model.related.map(r=>card(r)));$('related-empty').hidden=true;$('related-empty').textContent=message();
      $('product-grid').replaceChildren(...model.search.map(r=>card(r)));$('product-empty').hidden=model.search.length>0;$('product-empty').textContent=message();
      $('product-status').textContent=(preview?'未受入候補：':state==='error'?'更新失敗・有効商品：':'確認済み商品：')+model.search.length+'件';
      filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dealCategory===intent.category)));
