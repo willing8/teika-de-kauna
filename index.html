@@ -1,158 +1,240 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="食品・日用品・ペット用品。価格と条件を比べ、必要なものをお得に買う。"><title>定価で買うな。｜毎日の買い物をもっとお得に</title>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9bcd44b1-9e40-4c9c-9d9e-119915c7516b
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お得情報 今日｜日用品特売・クーポン・訳あり食品【定価で買うな】</title>
+<meta name="description" content="食品・日用品のクーポン、購入ルート比較、入会特典の条件を確認できる生活情報メディア。">
+
+<link rel="canonical" href="https://teika-de-kauna.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="定価で買うな｜暮らしのお買い得帖">
+<meta property="og:description" content="日々の買い物をかしこく、お得に。">
+<meta property="og:url" content="https://teika-de-kauna.netlify.app/">
+
+<meta name="twitter:card" content="summary_large_image">
+
+
 <style>
-:root{--green:#244b39;--deep:#183a2b;--paper:#f9f6ef;--ink:#252f28;--muted:#626d62;--red:#b92f29;--line:#e4dfd4;--cream:#eee8d8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d49737;outline-offset:3px}header{background:var(--green);color:white}.nav{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:25px;letter-spacing:-.055em;font-weight:900;text-decoration:none;white-space:nowrap}.brand span{color:#ffd6a3}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}nav a{text-decoration:none}.pr{max-width:1160px;margin:0 auto;padding:8px 24px;font-size:12px;color:var(--muted)}main{max-width:1160px;margin:auto;padding:0 24px 55px}.preview{display:none;background:#f7e8bd;color:#654c18;padding:8px 12px;border-radius:8px;font-size:12px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding:24px 0 28px}.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.2;letter-spacing:-.065em;margin:0 0 14px}.hero p{font-size:16px;margin:0 0 18px;color:var(--muted)}.hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px}.cta{display:inline-flex;justify-content:center;align-items:center;background:var(--green);color:white;text-decoration:none;font-weight:750;border:0;border-radius:8px;padding:10px 15px;min-height:44px;text-align:center}.cta:hover{background:var(--deep)}.ghost{background:#fff;border:1px solid var(--line);color:var(--green)}.ghost:hover{background:#f1f4ee}.section{margin:20px 0 48px;scroll-margin-top:16px}h2{margin:0 0 8px;font-size:clamp(22px,3.2vw,30px);letter-spacing:-.035em}h3{margin:0;line-height:1.4}.muted{font-size:13px;color:var(--muted);margin:4px 0}.searchbar{display:flex;gap:9px;margin:12px 0}.searchbar input{min-width:0;flex:1;border:1px solid #cfcfc3;background:white;border-radius:9px;padding:12px;font-size:16px}.searchbar select{border:1px solid #cfcfc3;background:white;border-radius:9px;max-width:45%;padding:9px}.categories{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}.categories button{background:white;border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:42px;color:var(--green);font-weight:650}.categories button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.resultbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.photo{aspect-ratio:1.3;position:relative;background:#f1eee6;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain;background:white}.photo .placeholder{font-weight:650;color:#758474;font-size:12px}.discount{position:absolute;top:10px;right:10px;width:72px;height:72px;border-radius:50%;color:white;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.05;box-shadow:0 2px 8px #0002}.discount strong{font-size:25px;letter-spacing:-.05em}.body{padding:13px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}.tag{font-size:12px;font-weight:750;color:var(--green)}.product h3{font-size:16px;overflow-wrap:anywhere}.price{color:var(--red);font-weight:900;font-size:clamp(23px,3vw,32px);line-height:1.15;margin:4px 0}.price small{font-size:11px;color:var(--muted);font-weight:500}.ref{font-size:12px;color:var(--muted);margin:0}.meta{margin:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.product .cta{margin-top:auto;font-size:13px}.pdetails{font-size:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--green)}.block{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.smallgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.smallgrid .block{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.smallgrid .cta{margin-top:auto}.compact{padding:14px 16px}.compact summary{font-size:16px}.compact p{margin:8px 0}.footer{background:var(--green);color:#fff;padding:25px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer p{margin:5px 0;font-size:12px}.footer img{width:130px;max-width:35vw;aspect-ratio:3/2;object-fit:cover;border-radius:9px}.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.calcgrid label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.calcgrid input{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}.calcgrid strong{font-size:23px;color:var(--green)}.links{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:18px;border:1px dashed #cbc7ba;background:#fff;border-radius:10px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:680px){main{padding:0 12px 25px}.nav{padding:12px;gap:8px}.nav nav{gap:10px;font-size:11px}.brand{font-size:21px}.pr{padding:6px 12px}.hero{gap:12px;padding:16px 0 20px;grid-template-columns:1.06fr .94fr}.hero h1{font-size:clamp(23px,6.6vw,35px);margin-bottom:8px}.hero p{font-size:12px;margin-bottom:8px}.hero img{aspect-ratio:1.05;object-fit:cover}.hero .cta{font-size:12px;padding:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product h3{font-size:14px}.body{padding:9px;gap:4px}.discount{width:57px;height:57px;top:6px;right:6px;font-size:10px}.discount strong{font-size:21px}.photo{aspect-ratio:1.05}.categories button{font-size:12px;padding:7px 9px;min-height:38px}.smallgrid{gap:8px}.block{padding:12px}.section{margin-bottom:32px}.footer{padding:16px}.searchbar{gap:6px}.searchbar select{font-size:12px}}
-</style></head><body>
-<header><div class="nav"><a class="brand" href="#top">定価で<span>買うな。</span></a><nav aria-label="メニュー"><a href="#product-finder">特売</a><a href="#compare">価格比較</a><a href="#coupons">クーポン</a></nav></div></header>
-<p class="pr">広告：一部にアフィリエイト・紹介リンクを含みます。</p>
-<main id="top"><p id="preview-notice" class="preview">公開前確認版｜掲載候補の商品価格・写真は販売元掲載情報。送料・在庫・画像使用許諾・商品別広告リンクは未受入。実質割引や現在の購入可否を保証しません。</p>
-<section class="hero"><div><h1>知らないだけで、<br>損してるかも。</h1><p>人気の食品・日用品から訳あり特売まで。毎日の買い物をもっとお得に。</p><a class="cta" href="#product-finder">今日のお得を見る</a></div><img src="hero.jpg" alt="キッチンと横顔の猫" width="1536" height="1024"></section>
-<section class="section" id="product-finder"><h2 id="product-title">今日の目玉商品</h2><p class="muted" id="shelf-note">価格・送料・条件を確認できた商品を表示します。</p>
-<div class="searchbar"><input id="query" type="search" aria-label="商品名・容量で検索" placeholder="ティッシュ、猫砂、チョコ…" maxlength="120"><select id="sort" aria-label="並び順"><option value="recommended">おすすめ順</option><option value="discount">割引率順</option><option value="price">価格順</option><option value="reviews">レビュー件数順</option></select></div>
-<div id="categories" class="categories" role="group" aria-label="カテゴリー"></div><div class="resultbar"><span id="status" role="status" aria-live="polite"></span><button id="reset" class="cta ghost" type="button">リセット</button></div>
-<div class="grid" id="products"></div><p class="empty" id="empty" hidden>一致する確認済み商品はありません。商品名や条件を変えて検索するか、下の販売店検索をご利用ください。</p><noscript>最新の商品表示にはJavaScriptが必要です。</noscript>
-<div class="links" style="margin-top:14px"><a class="cta ghost" id="yahoo-search" href="https://shopping.yahoo.co.jp/" target="_blank" rel="noopener noreferrer">Yahoo!でも探す</a><a class="cta ghost" id="rakuten-search" href="https://search.rakuten.co.jp/" target="_blank" rel="noopener noreferrer">楽天市場でも探す</a></div></section>
-<section class="section" id="special"><h2>訳あり・在庫処分</h2><div class="smallgrid"><button class="block" data-pick="訳あり" style="text-align:left"><h3>訳あり食品</h3><p class="muted">賞味期限・配送・容量を確認</p></button><button class="block" data-pick="半額" style="text-align:left"><h3>半額候補</h3><p class="muted">表示価格の比較基準をチェック</p></button></div></section>
-<section class="section" id="compare"><h2>送料込みで、本当に安いのは？</h2><p class="muted">同じ容量・同じ商品だけを比較。ポイントは現金の支払額から引きません。</p><div class="block"><div class="calcgrid" id="calcgrid"><div><h3>A店</h3><label>商品代（円）<input id="pa" type="number" min="0" inputmode="numeric"></label><label>送料（円）<input id="sa" type="number" min="0" inputmode="numeric"></label><label>現金値引き（円）<input id="da" type="number" min="0" inputmode="numeric" value="0"></label><strong id="ta">—</strong></div><div><h3>B店</h3><label>商品代（円）<input id="pb" type="number" min="0" inputmode="numeric"></label><label>送料（円）<input id="sb" type="number" min="0" inputmode="numeric"></label><label>現金値引き（円）<input id="db" type="number" min="0" inputmode="numeric" value="0"></label><strong id="tb">—</strong></div></div><p id="comparison" role="status" class="muted">両店の条件を入力してください。</p></div></section>
-<section class="section" id="coupons"><h2>買う前にチェック</h2><div class="smallgrid"><div class="block"><span class="tag">Yahoo!ショッピング・PR</span><h3>クーポン対象か確認</h3><p class="muted">初回・ごぶさた等の条件、利用期限・上限を公式ページで確認。</p><a class="cta" href="https://yahoo.jp/NwvFyQ" target="_blank" rel="nofollow sponsored noopener noreferrer" data-expire="2027-01-01T00:00:00+09:00">対象クーポンを確認（PR）</a></div><div class="block"><span class="tag">楽天24・PR</span><h3>日用品のクーポン</h3><p class="muted">対象店舗・購入額・送料・期限を公式ページで確認。</p><a class="cta" href="https://hb.afl.rakuten.co.jp/ichiba/5b800a8a.e72640a4.5b800a8b.144de2be/?pc=https%3A%2F%2F24.rakuten.co.jp%2Fcampaign%2Fcoupon%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天24クーポンを確認（PR）</a></div></div>
-<details class="block compact" style="margin-top:12px"><summary>関連商品・ポイントサイト（広告）</summary><p>松屋の牛めし22食＋訳あり8食は現行価格・販売状況を公式販売店で確認（特売保証なし）。</p><div class="links"><a class="cta ghost" href="https://hb.afl.rakuten.co.jp/ichiba/5b800a8a.e72640a4.5b800a8b.144de2be/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsuya%2Fus22-wake8%2F" target="_blank" rel="nofollow sponsored noopener noreferrer">松屋の販売ページ（PR）</a></div><p>カードが必要な方はポイントサイトの申込条件を比較。不要なカードの発行は推奨しません。</p><div class="links"><a class="cta ghost" href="https://hapitas.jp/appinvite?i=10794288&amp;route=pcText" target="_blank" rel="nofollow sponsored noopener noreferrer">ハピタス（紹介）</a><a class="cta ghost" href="https://pc.moppy.jp/entry/invite.php?invite=nv5XA1ea" target="_blank" rel="nofollow sponsored noopener noreferrer">モッピー（紹介）</a></div><p class="muted">紹介者にも特典が入る場合があります。付与条件・最新額は公式ページにて確認してください。</p></details></section>
-<section class="section"><h2>掲載の考え方</h2><p class="muted">商品価格・送料・値引き・ポイントは分けて表示します。広告の有無は商品順位に使いません。価格や在庫は変化するので、購入前に販売ページで確認してください。</p></section>
-</main><footer class="footer"><div><strong>定価で買うな。</strong><p>必要なものが安いときに、必要な分だけ。</p><p>PR：広告・紹介リンクを含みます。</p><a href="#top">ページ上部へ</a></div><img src="kitten.jpg" alt="眠る子猫のイメージ" width="1536" height="1024"></footer>
-<script>/* Dynamic shelf: approved evidence only; no requests or tracking. */
-const DealCatalog=(()=>{
-  const CATEGORIES={food:'食品',drink:'飲料',daily:'日用品',pet:'ペット',baby:'育児',loss:'訳あり・食品ロス'};
-  const aliases={ティッシュ:['ティッシュ','ティシュ','tissue'],洗剤:['洗剤','洗濯洗剤','アタック','アリエール','ナノックス','柔軟剤'],米:['米','こめ','ごはん','無洗米','精米'],飲料:['飲料','ドリンク','ジュース','お茶','コーヒー','水','炭酸'],訳あり:['訳あり','わけあり','賞味期限間近','食品ロス','在庫処分','廃番','旧包装','ギフト解体'],猫砂:['猫砂','ねこ砂','猫トイレ','キャットリター'],ラーメン:['ラーメン','カップ麺','カップラーメン','インスタント麺'],トイレットペーパー:['トイレットペーパー','トイレットロール','トイレット紙']};
-  const str=x=>typeof x==='string'&&x.trim().length>0;
-  const money=x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9;
-  const norm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).trim();
-  const https=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')}catch{return false}};
-  function stamp(x){if(typeof x!=='string')return false;const m=x.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:Z|[+-]\d{2}:\d{2})$/);if(!m||!Number.isFinite(Date.parse(x)))return false;const [y,mo,d,h,mi,se]=m.slice(1).map(Number);return y>=1000&&mo>=1&&mo<=12&&d>=1&&d<=new Date(Date.UTC(y,mo,0)).getUTCDate()&&h<=23&&mi<=59&&se<=59;}
-  function evaluate(r,now=Date.now()){
-    const errors=[];if(!Number.isFinite(now)||!r||typeof r!=='object')return {ok:false,errors:['入力不正']};
-    if(!str(r.id)||!str(r.title)||!Object.hasOwn(CATEGORIES,r.category)||!str(r.size))errors.push('商品ID・商品名・容量');
-    if(!str(r.shippingRegion)||!str(r.conditions)||r.shippingVerified!==true)errors.push('配送先・送料・購入条件');
-    if(!money(r.price)||r.price===0||!money(r.shipping)||!money(r.discount)||r.discount>r.price||r.taxIncluded!==true)errors.push('税込価格・送料・値引');
-    if(!https(r.source)||!https(r.merchantUrl)||r.evidenceChecked!==true||!str(r.verifiedBy))errors.push('販売店一次情報・受入');
-    if(!stamp(r.checkedAt)||Date.parse(r.checkedAt)>now||now-Date.parse(r.checkedAt)>=86400000)errors.push('確認時刻・24時間超過');
-    if(r.stock!==true||r.eligible!==true)errors.push('在庫・適用条件');
-    if(r.expiresAt!=null&&(!stamp(r.expiresAt)||Date.parse(r.expiresAt)<=now))errors.push('販売期限');
-    if(r.expiresAt==null&&r.saleEndUnknown!==true)errors.push('販売期限未確認');
-    if(r.discount>0&&(!str(r.discountConditions)||!stamp(r.expiresAt)))errors.push('値引・クーポン期限/条件');
-    if(!https(r.image)||r.imageApproved!==true)errors.push('実商品画像・使用許諾');
-    if(r.category==='loss'||r.perishable===true||r.foodExpiry!=null){
-      if(!stamp(r.foodExpiry)||!stamp(r.deliveryBy)||!str(r.foodExpiryType)||!['賞味期限','消費期限'].includes(r.foodExpiryType)||!(Date.parse(r.foodExpiry)>Math.max(now,Date.parse(r.deliveryBy)))||Date.parse(r.deliveryBy)<now)errors.push('食品期限・到着見込み');
-    }
-    if(errors.length)return {ok:false,errors};
-    const cash=r.price+r.shipping-r.discount;
-    if(cash<=0)return {ok:false,errors:['支払総額不正']};
-    const refOk=r.referenceSameItem===true&&r.referenceSameConditions===true&&r.referenceIncludesShipping===true&&money(r.referencePrice)&&r.referencePrice>cash&&https(r.comparisonUrl)&&str(r.referenceLabel)&&stamp(r.referenceCheckedAt)&&Date.parse(r.referenceCheckedAt)<=now&&now-Date.parse(r.referenceCheckedAt)<86400000;
-    const affiliate=r.affiliateApproved===true&&https(r.affiliateUrl)&&str(r.affiliateEvidence)?r.affiliateUrl:null;
-    const savings=refOk?r.referencePrice-cash:null;
-    // 需要は確認済みの根拠がある時のみ加点。広告報酬・提携有無は順位に使わない。
-    const demand=r.demandVerified===true&&https(r.demandSource)&&stamp(r.demandCheckedAt)&&Date.parse(r.demandCheckedAt)<=now&&now-Date.parse(r.demandCheckedAt)<86400000&&Number.isFinite(r.demandScore)&&r.demandScore>=0&&r.demandScore<=100?r.demandScore:0;
-    return {ok:true,cash,affiliate,savings,percent:refOk?Math.floor(100*savings/r.referencePrice):null,demand};
-  }
-  const noise=/激安|安い|最安値|最安|特売|お得|おすすめ|今日|送料無料|半額/g;
-  function queryTokens(query){return norm(query).replace(noise,' ').split(/[\s、,・／/]+/).filter(Boolean).slice(0,12)}
-  function scoreQuery(r,tokens){
-    if(!tokens.length)return 0;
-    const title=norm(r.title),all=norm([r.title,r.size,CATEGORIES[r.category],...(Array.isArray(r.tags)?r.tags:[])].join(' '));let score=0;
-    for(const token of tokens){
-      let words=[token];for(const [key,values] of Object.entries(aliases)){const group=[key,...values].map(norm);if(group.includes(token))words=group;}
-      const hits=words.filter(w=>all.includes(w));if(!hits.length)return -1;
-      score+=title.includes(token)?8:hits.some(w=>title.includes(w))?5:2;
-    }return score;
-  }
-  function select(rows,category='all',query='',now=Date.now(),sort='recommended'){
-    const tokens=queryTokens(query);const raw=norm(query);const seen=new Map();
-    for(const r of Array.isArray(rows)?rows:[]){
-      const ev=evaluate(r,now);if(!ev.ok)continue;
-      if(category!=='all'&&category!==r.category)continue;
-      if(raw.includes('送料無料')&&r.shipping!==0)continue;
-      if(raw.includes('半額')&&!(ev.percent>=50))continue;
-      const relevance=scoreQuery(r,tokens);if(relevance<0)continue;
-      const item={...r,cash:ev.cash,approvedAffiliate:ev.affiliate,verifiedSavings:ev.savings,verifiedPercent:ev.percent,relevance,demand:ev.demand,rank:ev.demand*.6+Math.min(50,ev.percent??0)*.6};
-      const old=seen.get(r.id);if(!old||Date.parse(r.checkedAt)>Date.parse(old.checkedAt))seen.set(r.id,item);
-    }
-    return [...seen.values()].sort((a,b)=>{
-      const relevance=b.relevance-a.relevance;if(relevance)return relevance;
-      if(sort==='price')return a.cash-b.cash||a.id.localeCompare(b.id);
-      if(sort==='discount')return (b.verifiedPercent??-1)-(a.verifiedPercent??-1)||b.rank-a.rank||a.id.localeCompare(b.id);
-      if(sort==='new')return Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);
-      return b.rank-a.rank||Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);
-    });
-  }
-  function intent(search){const p=new URLSearchParams(search);const category=p.get('category');return {query:(p.get('q')||'').slice(0,120),category:Object.hasOwn(CATEGORIES,category)?category:'all',sort:['price','discount','new'].includes(p.get('sort'))?p.get('sort'):'recommended'};}
-  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery});
-})();
-if(typeof module!=='undefined')module.exports=DealCatalog;
-</script><script>const HOME_CONFIG={"preview":false,"items":[]};</script><script>/* Home: approved production feed and explicitly isolated observation preview. */
-const HomeLogic=(()=>{
-  const C=typeof DealCatalog!=='undefined'?DealCatalog:require('./catalog.js');
-  const https=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')}catch{return false}};
-  const percent=r=>Number.isSafeInteger(r.referencePrice)&&r.referencePrice>r.price&&r.referenceLabel?Math.floor(100*(r.referencePrice-r.price)/r.referencePrice):null;
-  const sorts=['recommended','discount','price','reviews'];
-  function intent(search){const p=new URLSearchParams(search);return {...C.intent(search),sort:sorts.includes(p.get('sort'))?p.get('sort'):'recommended'}}
-  function preview(rows,category,q,sort,now){
-    const tokens=C.queryTokens(q),normalized=String(q).normalize('NFKC');
-    return rows.filter(r=>https(r.merchantUrl)&&Number.isSafeInteger(r.price)&&r.price>0&&(!r.expiresAt||Date.parse(r.expiresAt)>now)&&(category==='all'||r.category===category||(category==='loss'&&r.tags?.includes('訳あり')))&&(!normalized.includes('送料無料')||(r.shippingVerified===true&&r.shipping===0))&&(!normalized.includes('半額')||percent(r)>=50)&&C.scoreQuery(r,tokens)>=0).map(r=>({...r,previewPercent:percent(r),relevance:C.scoreQuery(r,tokens)})).sort((a,b)=>b.relevance-a.relevance||(sort==='price'?a.price-b.price:sort==='discount'?(b.previewPercent??-1)-(a.previewPercent??-1):sort==='reviews'?(b.reviews??0)-(a.reviews??0):(b.previewPercent??0)-(a.previewPercent??0)||(b.reviews??0)-(a.reviews??0))||a.id.localeCompare(b.id));
-  }
-  function select(rows,cat,q,sort,now,isPreview){
-    if(isPreview)return preview(rows,cat,q,sort,now);
-    return C.select(rows,cat,q,now,sort==='reviews'?'recommended':sort);
-  }
-  function total(p,s,d){const values=[p,s,d];if(values.some(v=>!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v))||Number(v)>1e9))return null;const [a,b,c]=values.map(Number);return c>a?null:a+b-c;}
-  function searchLinks(q){const yahoo=new URL('https://shopping.yahoo.co.jp/search');if(q)yahoo.searchParams.set('p',q);return {yahoo:yahoo.href,rakuten:q?'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent(q)+'/':'https://search.rakuten.co.jp/'}}
-  return {https,percent,intent,preview,select,total,searchLinks};
-})();
-if(typeof module!=='undefined')module.exports=HomeLogic;
-if(typeof document!=='undefined')(()=>{
-  'use strict';
-  const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node};
-  const yen=n=>Number(n).toLocaleString('ja-JP')+'円';
-  const isPreview=HOME_CONFIG.preview===true;
-  let data=isPreview?HOME_CONFIG.items:[], state=HomeLogic.intent(location.search), failed=false, loaded=isPreview;
-  const categoryLabels={all:'すべて',...DealCatalog.CATEGORIES};
-  $('query').value=state.query;$('sort').value=state.sort;
-  if(!isPreview){$('sort').querySelector('option[value="reviews"]').remove();if(state.sort==='reviews'){state.sort='recommended';$('sort').value=state.sort}}
-  if(isPreview){$('preview-notice').style.display='block';$('product-title').textContent='目玉商品候補';$('shelf-note').textContent=HOME_CONFIG.observedDate+' 観測時点の販売ページ掲載価格。現在の価格を保証しません。'}
-  for(const [key,label] of Object.entries(categoryLabels)){const b=el('button','',label);b.type='button';b.dataset.category=key;b.addEventListener('click',()=>{state.category=key;render(true)});$('categories').append(b)}
-  function card(r){
-    const a=el('article','product'),photo=el('div','photo'),body=el('div','body');
-    const placeholder=()=>photo.prepend(el('span','placeholder','商品写真は販売ページへ'));
-    const image=isPreview?r.previewImage:r.image;
-    if(HomeLogic.https(image)){const img=el('img');img.src=image;img.alt=r.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.remove();placeholder()},{once:true});photo.append(img)}else placeholder();
-    const rate=isPreview?r.previewPercent:r.verifiedPercent;
-    if(rate!=null){const badge=el('div','discount');badge.append(el('strong','',rate+'%'),el('span','',isPreview?'表示価格比':'実質OFF'));photo.append(badge)}
-    body.append(el('span','tag',categoryLabels[r.category]+(isPreview?' · 掲載候補':'')),el('h3','',r.title),el('p','meta',r.size));
-    const price=el('p','price',yen(isPreview?r.price:r.cash));price.append(el('small','',isPreview?' 掲載価格':' 送料込支払額'));body.append(price);
-    if(rate!=null)body.append(el('p','ref',(r.referenceLabel||'比較基準')+' '+yen(r.referencePrice)));
-    if(isPreview&&r.unitLabel)body.append(el('p','meta',r.unitLabel));
-    if(isPreview){body.append(el('p','meta',r.listedShipping||'送料未確認'));if(r.reviews>0)body.append(el('p','meta','レビュー '+r.reviews.toLocaleString('ja-JP')+'件'));if(r.dispatch)body.append(el('p','meta',r.dispatch))}
-    else {body.append(el('p','meta','商品 '+yen(r.price)+' / 送料 '+yen(r.shipping)+' / 値引 '+yen(r.discount)),el('p','meta',r.shippingRegion+'・'+r.conditions))}
-    if(r.expiresAt)body.append(el('p','meta','販売期限：'+new Date(r.expiresAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})));
-    const dst=isPreview?r.merchantUrl:r.approvedAffiliate||r.merchantUrl;
-    if(HomeLogic.https(dst)){const ad=!isPreview&&Boolean(r.approvedAffiliate);const link=el('a','cta',ad?'販売ページへ（PR）':'販売ページで確認');link.href=dst;link.target='_blank';link.rel=ad?'nofollow sponsored noopener noreferrer':'noopener noreferrer';body.append(link)}
-    if(isPreview){const details=el('details','pdetails');details.append(el('summary','','公開前の確認項目'),el('p','',(r.pending||[]).join('・')));body.append(details)}
-    a.append(photo,body);return a;
-  }
-  function render(sync=false){
-    const rows=HomeLogic.select(data,state.category,state.query,state.sort,Date.now(),isPreview);
-    $('products').replaceChildren(...rows.map(card));$('empty').hidden=rows.length!==0;
-    $('status').textContent=(isPreview?'候補 ':failed?'更新失敗・有効な保存データ ':!loaded?'読み込み中… ':'確認済み ')+rows.length+'件';
-    for(const b of $('categories').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.category===state.category));
-    const query=state.query.trim()||(state.category==='all'?'':categoryLabels[state.category]),links=HomeLogic.searchLinks(query);
-    $('yahoo-search').href=links.yahoo;$('rakuten-search').href=links.rakuten;
-    if(sync){const p=new URLSearchParams();if(state.query)p.set('q',state.query);if(state.category!=='all')p.set('category',state.category);if(state.sort!=='recommended')p.set('sort',state.sort);try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:'')+location.hash)}catch{}}
-    for(const a of document.querySelectorAll('[data-expire]'))if(Date.parse(a.dataset.expire)<=Date.now()){a.removeAttribute('href');a.textContent='掲載期限終了';a.setAttribute('aria-disabled','true')}
-  }
-  $('query').addEventListener('input',()=>{state.query=$('query').value;render(true)});
-  $('sort').addEventListener('change',()=>{state.sort=$('sort').value;render(true)});
-  $('reset').addEventListener('click',()=>{state={query:'',category:'all',sort:'recommended'};$('query').value='';$('sort').value='recommended';render(true)});
-  for(const b of document.querySelectorAll('[data-pick]'))b.addEventListener('click',()=>{state.query=b.dataset.pick;state.category='all';$('query').value=state.query;render(true);$('product-finder').scrollIntoView({behavior:'smooth'})});
-  async function refresh(){try{const response=await fetch('deals-data.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP');const json=await response.json();if(!Array.isArray(json.items))throw Error('invalid feed');data=json.items;failed=false;loaded=true}catch{failed=true}render()}
-  function compare(){const a=HomeLogic.total($('pa').value,$('sa').value,$('da').value),b=HomeLogic.total($('pb').value,$('sb').value,$('db').value);$('ta').textContent=a===null?'—':yen(a);$('tb').textContent=b===null?'—':yen(b);$('comparison').textContent=a===null||b===null?'両店の有効な金額を入力してください。':a===b?'両店は同額です。':(a<b?'A店':'B店')+'が '+yen(Math.abs(a-b))+' 安いです。'}
-  $('calcgrid').addEventListener('input',compare);
-  render();if(!isPreview){refresh();setInterval(refresh,300000)}setInterval(render,60000);
-})();
-</script></body></html>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#faf8f2;color:#242d26;line-height:1.7}
+header{background:#fff;color:#242d26;padding:16px;text-align:center;border-bottom:1px solid #e1e3d8}
+header .site span{color:#c0392b}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+nav a{color:#305a45;text-decoration:none;font-size:14px;font-weight:700}
+header .site{font-size:26px;font-weight:900}
+.pr{font-size:12px;color:#777;text-align:center;padding:8px 12px}
+.wrap{max-width:1020px;margin:auto;padding:0 20px}
+.hero{background:#fff;border-radius:16px;padding:22px 18px;margin:10px 0;box-shadow:0 2px 12px rgba(0,0,0,.08);text-align:center}
+.hero h1{font-size:26px;line-height:1.35}
+.hero h1 .red{color:#c0392b}
+.hero .loss{font-size:15px;margin:12px 0;color:#444}
+.hero .big{font-size:52px;font-weight:900;color:#c0392b;line-height:1.1}
+.hero .big small{font-size:20px}
+.btn{display:block;text-align:center;background:#c0392b;color:#fff;text-decoration:none;font-weight:800;padding:15px 12px;border-radius:12px;margin:12px 0;font-size:16px;box-shadow:0 3px 0 #922b21}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.alt{background:#2c6fbb;box-shadow:0 3px 0 #1d4e82}
+.btn .sub{display:block;font-size:12px;font-weight:400;opacity:.92}
+section{margin:40px 0;scroll-margin-top:16px}
+section>h2{font-size:21px;border-left:6px solid #c0392b;padding-left:10px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.step{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.step .n{display:inline-block;background:#c0392b;color:#fff;font-weight:900;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{background:#c0392b;color:#fff}
+td .amt{font-size:20px;font-weight:900;color:#c0392b;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card .visual{min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:12px}
+.card .visual img{max-height:44px;background:#fff;border-radius:8px;padding:4px 10px;margin-bottom:6px}
+.big2{font-size:38px;font-weight:900;line-height:1.1}
+.big2 small{font-size:17px}
+.card .body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:17px;line-height:1.4}
+.meta{font-size:13px;color:#444}
+.meta b{color:#c0392b}
+.card .btn{margin-top:auto}
+.note{background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:12px 14px;font-size:13px;margin:12px 0}
+.warn{background:#fdecea;border:1px solid #e6a19c;border-radius:10px;padding:12px 14px;font-size:13px;margin:12px 0}
+details{background:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+summary{font-weight:700;cursor:pointer}
+footer{background:#333;color:#ccc;font-size:12px;padding:20px 16px;text-align:center;margin-top:28px}
+.sticky{position:sticky;bottom:0;background:rgba(250,248,242,.95);padding:8px 16px;backdrop-filter:blur(4px)}
+.breathe{background:#e8eddf;border-radius:20px;padding:34px clamp(20px,4vw,44px);display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:28px}
+.breathe h2{border:none;padding:0;font-size:26px}
+.breathe p{color:#445646;margin:8px 0}
+.breathe figure{margin:0}
+.breathe img{width:100%;height:auto;display:block;border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+.breathe figcaption{font-size:11px;color:#626d61;margin-top:6px;text-align:right}
+.guide{background:#f6e8b7;border-radius:20px;padding:30px clamp(20px,4vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.guide h2{border:none;padding:0}
+.guide ol{margin:0;padding-left:22px}
+.guide li{padding-bottom:7px}
+.btn.tool{background:#305a45;box-shadow:0 3px 0 #234132}
+@media(max-width:700px){.breathe,.guide{grid-template-columns:1fr}.breathe figure{max-width:420px}table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{border-bottom:3px solid #f0e6da;padding:8px 0}td{border-bottom:none;padding:6px 12px}td .btn.sm{display:block;text-align:center}}
+.sticky .btn{margin:0}
+.btn.sm{padding:10px 8px;font-size:14px;margin:6px 0;border-radius:10px;white-space:nowrap}
+td .btn.sm{margin:0}
+</style>
+<style>
+:root{--lead-ink:#252f26;--lead-green:#315c46;--lead-paper:#faf8f2;--lead-border:#e0e2d6}body{background:var(--lead-paper);color:var(--lead-ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}.wrap{max-width:1140px;padding:0 26px}.lead-header{background:var(--lead-paper);padding:0;border-bottom:1px solid var(--lead-border);text-align:left}.lead-inner{max-width:1140px;display:flex;justify-content:space-between;align-items:center;margin:auto;gap:24px;padding:24px 26px}.lead-header .site{white-space:nowrap;text-decoration:none;color:var(--lead-ink);letter-spacing:-.065em}.lead-header .site span{color:var(--lead-green)}.lead-header nav{margin:0;gap:20px}.lead-hero{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:38px;margin:46px 0 32px}.lead-hero h1{font-size:clamp(37px,5.5vw,66px);letter-spacing:-.065em;line-height:1.18;margin:0 0 20px}.lead-hero p{font-size:16px;color:#526050;max-width:30em}.lead-hero figure{margin:0}.lead-hero figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}.lead-hero figcaption{font-size:11px;color:#687366;text-align:right;margin-top:6px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.lead-primary,.lead-secondary{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:750;background:var(--lead-green);color:white}.lead-secondary{background:white;border:1px solid var(--lead-border);color:var(--lead-green)}.intent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:62px}.intent{border:1px solid var(--lead-border);border-radius:15px;padding:18px 20px;color:var(--lead-ink);background:white;text-decoration:none;display:flex;flex-direction:column;gap:5px}.intent strong{font-size:17px}.intent span{color:#596656;font-size:13px}.find-section{margin:66px 0}.find-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.find-filters button{border:1px solid var(--lead-border);background:white;color:var(--lead-ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer;min-height:44px}.find-filters [aria-pressed=true]{background:var(--lead-green);color:white;border-color:var(--lead-green)}#product-search{display:block;width:min(100%,470px);padding:12px;border:1px solid var(--lead-border);border-radius:9px;font:inherit;margin:4px 0 18px}.find-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.find-card{border:1px solid var(--lead-border);border-radius:14px;padding:20px;background:white;display:flex;flex-direction:column;gap:9px}.find-price{font-size:28px;color:var(--lead-green);font-weight:850}.find-category,.find-link{font-size:14px;color:var(--lead-green)}.find-link{margin-top:auto}.find-empty{border:1px solid var(--lead-border);padding:20px;border-radius:12px;font-size:14px;color:#596656;background:white}.member-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.member{background:var(--lead-green);box-shadow:none}.card-intro{margin-top:65px;padding:32px 22px}.card-intro h2{font-size:clamp(23px,3.3vw,36px);line-height:1.35}.btn[data-affiliate-key]{box-shadow:none;background:#53675a}.btn[data-affiliate-key]::after{content:'';display:block;font-size:11px;font-weight:500}.sticky{display:none}[hidden]{display:none!important}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a97828;outline-offset:3px}
+@media(max-width:730px){.wrap{padding:0 18px}.lead-inner{align-items:flex-start;flex-direction:column;gap:11px;padding:20px 18px}.lead-header nav{gap:12px}.lead-hero{grid-template-columns:1fr;gap:23px;margin:24px 0}.lead-hero figure img{aspect-ratio:16/9}.intent-grid,.find-grid,.member-options{grid-template-columns:1fr}.intent-grid{margin-bottom:43px}.intent{padding:14px 16px}.card-intro{margin-top:36px}.hero-actions a{font-size:14px}.find-section{margin:43px 0}}
+</style><style id="hero-v21">
+.lead-inner{padding-inline:clamp(18px,3vw,30px)}
+.lead-hero{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(26px,4vw,48px);height:auto;min-height:0;max-height:none;margin:clamp(34px,5vw,64px) 0 38px;position:static;clear:both}
+.lead-hero>.lead-copy{flex:1 1 0;min-width:0}
+.lead-hero>.lead-photo{flex:1.1 1 0;min-width:0;max-width:100%;height:auto;min-height:0;margin:0;position:static;overflow:visible}
+.lead-hero .lead-photo img{display:block;width:100%;max-width:100%;height:auto;min-height:0;max-height:none;position:static;aspect-ratio:auto;object-fit:contain;border-radius:18px}
+.lead-hero .lead-photo figcaption{display:block;margin:8px 0 0;height:auto;position:static;line-height:1.4}
+.lead-hero h1{font-size:clamp(35px,5.5vw,66px);line-height:1.2;letter-spacing:-.055em}
+.lead-hero p{line-height:1.8;max-width:34em}
+.lead-hero+.find-section{clear:both;position:static;margin-top:0}
+.hero-actions{margin-top:22px}
+@media(max-width:920px){.lead-hero{display:block;margin:34px 0 26px}.lead-hero>.lead-copy{width:100%}.lead-hero>.lead-photo{display:block;margin:24px 0 0;width:100%}.lead-hero p{max-width:100%}.lead-hero h1{font-size:clamp(36px,5.8vw,56px)}.lead-hero .lead-photo img{height:auto;aspect-ratio:auto}}
+@media(max-width:420px){.lead-inner{padding-inline:18px}.lead-hero{margin-top:24px}.lead-hero .hero-actions{gap:8px}.lead-hero h1{font-size:36px}}
+</style><style id="compact-card-v22">
+.compact-cards{margin:54px 0}.compact-heading{margin:0 0 17px}.compact-heading h2{border:0;padding:0;margin:0 0 6px;color:var(--lead-ink);font-size:clamp(23px,3vw,32px);line-height:1.3;letter-spacing:-.04em}.compact-heading .meta{color:#596656}
+.offer-card{background:#fff;border:1px solid var(--lead-border);border-radius:18px;padding:clamp(15px,3vw,28px);min-width:0}
+.offer-header{display:flex;align-items:start;justify-content:space-between;gap:10px}.offer-header h3{margin:0 0 3px;font-size:clamp(22px,4vw,31px);letter-spacing:-.035em}.official-bonus{text-align:right;line-height:1.35;flex:none}.official-bonus>span{display:block;font-size:12px;color:#596656}.official-bonus strong{display:block;font-size:clamp(20px,4vw,30px);color:var(--lead-green);font-weight:800}.official-bonus strong span{font-size:14px;margin-left:2px}
+.offer-date{font-size:12px;color:#667064;margin:12px 0 17px;line-height:1.5}.route-select{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}.route-select-label{font-size:13px;font-weight:700;color:var(--lead-ink)}.route-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--lead-border);border-radius:10px;background:var(--lead-paper)}.route-switch button{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:none;border-radius:7px;color:var(--lead-green);background:transparent;cursor:pointer;min-height:38px}.route-switch button[aria-pressed=true]{background:var(--lead-green);color:white}
+.offer-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.offer-route{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:clamp(12px,2vw,20px);border:1px solid #c6d3c4;border-radius:13px;background:#f7faf5;color:var(--lead-ink);text-decoration:none}.offer-route:hover{background:#e8eddf}.route-name{font-weight:750;font-size:clamp(15px,2.5vw,19px)}.route-amount{font-size:clamp(22px,4vw,33px);font-weight:850;line-height:1.3;letter-spacing:-.04em;color:var(--lead-green);white-space:nowrap}.route-amount small{font-size:13px;margin-left:2px;letter-spacing:0}.route-action{font-size:13px;font-weight:700;color:var(--lead-green);padding-top:2px}.offer-route[data-affiliate-key] .route-action{color:#596656}.route-status,.offer-shared{font-size:13px;color:#596656;line-height:1.6;margin:12px 0 0}.offer-shared{margin-top:9px}.offer-details{background:transparent;border-top:1px solid var(--lead-border);border-bottom:1px solid var(--lead-border);box-shadow:none;border-radius:0;margin:15px 0 0;padding:11px 0}.offer-details summary{color:var(--lead-green);font-size:13px}.offer-details ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#4a5449;line-height:1.65}.offer-details li+li{margin-top:6px}
+.compact-how{margin-top:16px}.compact-steps{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;list-style:none}.compact-steps li{display:flex;align-items:center;gap:6px;font-size:clamp(11px,2vw,14px);font-weight:750;min-width:0;line-height:1.4;color:var(--lead-ink);justify-content:center}.step-index{display:grid;place-items:center;flex:none;width:22px;height:22px;background:var(--lead-green);color:white;border-radius:50%;font-size:12px;font-weight:800}.compact-how>.meta{font-size:12px;margin-top:12px;color:#596656}
+@media(max-width:460px){.offer-card{padding:14px}.offer-header{gap:8px}.offer-date{font-size:11px}.route-select{gap:6px}.route-select-label{font-size:12px}.route-switch button{padding:7px 10px;font-size:12px}.offer-routes{gap:8px}.offer-route{padding:12px 10px}.route-action{font-size:11px}.compact-steps li{gap:4px}.step-index{width:19px;height:19px;font-size:11px}.compact-how>.meta{line-height:1.5}}
+</style><style id="daily-v23">
+.find-section{margin:27px 0 60px}.find-grid{align-items:stretch}.find-card{padding:19px;gap:7px;min-width:0}.find-card h3{font-size:17px;line-height:1.5;margin:0}.find-price{font-size:31px;line-height:1.25;margin-top:7px}.find-price small{font-size:11px;font-weight:500;color:#596656}.find-unit{font-size:14px;font-weight:600;margin:0}.find-saving{font-size:14px;font-weight:750;color:#315c46;background:#eef2e8;padding:8px 10px;border-radius:7px;margin:0}.find-cash{font-size:13px;font-weight:650;margin:4px 0}.find-actions{display:grid;gap:7px;margin-top:auto;padding-top:10px}.find-buy{display:flex;min-height:44px;align-items:center;justify-content:center;background:#315c46;color:white;border-radius:8px;text-decoration:none;font-weight:750}.find-variant{font-size:14px;color:#315c46;font-weight:700}.find-evidence{margin-top:0;padding:9px;font-size:12px}.find-evidence .find-link{display:block}.shipping-hint{font-size:12px;color:#596656;margin:0 0 15px}.shipping-hint a{color:#315c46}.find-category{font-size:12px}.find-card .meta{font-size:13px;line-height:1.6;margin:0}.breathe{margin-top:55px}
+@media(max-width:900px){.find-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.find-grid{grid-template-columns:1fr}.find-card{padding:16px}.find-price{font-size:28px}.find-section{margin-bottom:42px}}
+.find-photo{width:100%;height:180px;object-fit:cover;border-radius:10px}.find-card .btn{margin-top:auto}</style><style id="medama-v1">
+.medama{background:linear-gradient(135deg,#fff7e6,#fff);border:3px solid #c0392b;border-radius:20px;padding:clamp(16px,3vw,30px);margin:18px 0 8px;box-shadow:0 6px 24px rgba(192,57,43,.15)}
+.medama-tag{display:inline-block;background:#c0392b;color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;font-size:15px;letter-spacing:.05em}
+.medama-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(16px,3vw,34px);align-items:center;margin-top:14px}
+.medama img.cardface{width:100%;max-width:420px;height:auto;display:block;margin:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.2))}
+.medama h2{font-size:clamp(22px,3.5vw,34px);line-height:1.3;margin:0 0 6px;border:none;padding:0}
+.medama-amount{font-size:clamp(52px,9vw,92px);font-weight:900;color:#c0392b;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.medama-amount small{font-size:clamp(18px,3vw,28px)}
+.medama-break{font-size:clamp(15px,2.4vw,19px);font-weight:800;margin:4px 0 12px}
+.medama-break b{color:#c0392b}
+.compare-bars{margin:12px 0;font-size:13px;font-weight:700}
+.compare-bars .row{display:grid;grid-template-columns:118px 1fr 86px;align-items:center;gap:8px;margin:6px 0}
+.compare-bars .bar{height:20px;border-radius:6px;background:#d8d8d0;min-width:8px}
+.compare-bars .bar.win{background:#c0392b}
+.compare-bars .val{text-align:right;font-weight:900;white-space:nowrap}
+.compare-bars .win-row{color:#c0392b}
+.medama .btn{font-size:18px;padding:17px 12px}
+.medama-note{font-size:12px;color:#596656;line-height:1.6}
+.off-badge{display:inline-block;background:#c0392b;color:#fff;font-weight:900;border-radius:8px;padding:4px 12px;font-size:17px;margin-bottom:8px}
+.pay-example{font-size:19px;font-weight:900;color:#c0392b;margin:6px 0}
+.pay-example s{color:#888;font-weight:600}
+.find-unit{font-size:20px!important;font-weight:900;color:#c0392b}
+.find-saving{font-size:15px!important}
+.route-amount{position:relative}
+.plus-badge{display:inline-block;background:#c0392b;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+@media(max-width:700px){.medama-grid{grid-template-columns:1fr}.medama img.cardface{max-width:300px}.compare-bars .row{grid-template-columns:96px 1fr 76px}}
+.price-flow{background:#fff7e6;border:1px solid #e6c65c;border-radius:8px;padding:9px 11px;font-size:14px;font-weight:800;line-height:1.6;margin:8px 0}
+.cond-badge{display:inline-block;background:#315c46;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 5px 5px 0}
+.cond-badge.warn-badge{background:#c0392b}
+.deal-badges{margin:2px 0}
+</style><style id="offbadge-v2">
+.photo-wrap{position:relative}
+.photo-wrap .find-photo{display:block}
+.off-circle{position:absolute;top:-10px;right:-6px;width:86px;height:86px;border-radius:50%;background:#c0392b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;transform:rotate(8deg);box-shadow:0 4px 14px rgba(192,57,43,.45);border:3px solid #fff;z-index:2}
+.off-circle .pct{font-size:26px}
+.off-circle .off{font-size:14px;letter-spacing:.08em}
+.price-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 0}
+.price-main s{color:#8a8f88;font-size:17px;font-weight:700}
+.price-main .arrow{color:#c0392b;font-weight:900;font-size:20px}
+.price-main .final{color:#c0392b;font-size:clamp(34px,4vw,42px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.price-main .final small{font-size:12px;color:#596656;font-weight:600}
+.save-line{font-weight:900;color:#c0392b;font-size:16px;margin:0}
+.find-unit{font-size:13px!important;font-weight:600!important;color:#596656!important}
+.find-card details{font-size:13px;color:#4a5449}
+.find-card details summary{cursor:pointer;font-weight:800;color:#315c46;padding:6px 0}
+.medama-hook{font-size:clamp(15px,2.4vw,18px);font-weight:800;line-height:1.6;margin:0 0 10px}
+.medama-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;padding:0;list-style:none}
+.medama-steps li{background:#fff;border:2px solid #e6c65c;border-radius:12px;padding:12px 10px;text-align:center;font-weight:800;font-size:clamp(12px,2vw,15px);line-height:1.5;position:relative}
+.medama-steps li .n{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 6px;background:#c0392b;color:#fff;border-radius:50%;font-size:14px;font-weight:900}
+.medama-steps li small{display:block;color:#596656;font-weight:600;font-size:12px;margin-top:3px}
+.coupon-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.coupon-price s{color:#8a8f88;font-size:18px;font-weight:700}
+.coupon-price .final{color:#c0392b;font-size:clamp(30px,4vw,38px);font-weight:900;line-height:1.1}
+.card details{font-size:13px;color:#4a5449}
+.card details summary{cursor:pointer;font-weight:800;color:#315c46;padding:6px 0}
+</style><style id="medama-daily-v3">
+.medama{margin:10px 0 34px}.medama-product-photo{position:relative}.medama-product-photo img{width:100%;height:clamp(280px,38vw,460px);object-fit:cover;border-radius:16px;display:block}.medama-off{position:absolute;top:-18px;right:-10px;width:138px;height:138px;border-radius:50%;background:#c0392b;color:#fff;border:5px solid #fff;box-shadow:0 8px 24px rgba(192,57,43,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);font-weight:900;line-height:1}.medama-off .pct{font-size:48px}.medama-off .off{font-size:20px;letter-spacing:.08em}.medama-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.medama-price s{font-size:clamp(20px,3vw,28px);color:#8a8f88;font-weight:800}.medama-price .arrow{color:#c0392b;font-size:28px;font-weight:900}.medama-price .final{color:#c0392b;font-size:clamp(52px,8vw,84px);font-weight:900;line-height:1;letter-spacing:-.04em}.medama-save{font-size:clamp(20px,3vw,28px);font-weight:900;color:#c0392b;margin:4px 0 12px}.medama-meta{font-size:14px;line-height:1.7;color:#596656}.card-aux{background:#fff7e6;border:2px solid #e6c65c;border-radius:16px;padding:clamp(16px,3vw,26px);margin:0 0 16px}.card-aux h3{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:0 0 8px}.card-aux .aux-amount{font-size:clamp(38px,6vw,58px);font-weight:900;color:#c0392b;line-height:1.05}.card-aux .aux-amount small{font-size:16px}.card-aux .medama-steps{margin:14px 0 8px}.card-aux .compare-bars{max-width:720px}
+@media(max-width:700px){.medama-off{width:112px;height:112px;top:-12px;right:-4px}.medama-off .pct{font-size:39px}.medama-product-photo img{height:300px}.card-aux .medama-steps{grid-template-columns:1fr}.card-aux .medama-steps li{text-align:left;display:grid;grid-template-columns:32px 1fr;column-gap:8px;align-items:center}.card-aux .medama-steps li .n{grid-row:span 2;margin:0}.card-aux .medama-steps li small{margin:0}}
+</style><meta name="robots" content="noindex,nofollow"><style>.medama-product-photo img,.find-photo{width:100%;object-fit:contain;background:white}.medama-product-photo{position:relative;min-width:0}.integrated-photo{position:relative;min-height:120px;background:#f4f1e8;display:grid;place-items:center}.integrated-photo img{width:100%;height:190px;object-fit:contain}.medama-product-photo img{max-height:360px}.integrated-badge{position:absolute;right:8px;top:8px;background:#c0392b;color:white;border-radius:50%;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800}.integrated-badge strong{font-size:26px;line-height:1}.integrated-cash{color:#c0392b;font-size:clamp(22px,4vw,38px);font-weight:900;margin:8px 0}.integrated-note{color:#596656;font-size:13px}.find-card .btn,.card .btn{margin-top:auto}.find-card{overflow-wrap:anywhere}.route-amount{font-size:15px;white-space:normal}@media(max-width:600px){.find-grid,.grid#related-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.find-card{padding:9px}.find-card h3,.card h3{font-size:14px}.integrated-photo img{height:125px}.integrated-badge{width:56px;height:56px;font-size:10px}.integrated-badge strong{font-size:20px}.integrated-cash{font-size:21px}.medama-product-photo img{height:auto}}</style></head>
+<body data-page="home"><p id="preview-banner" hidden style="padding:10px;background:#fff0c2;color:#544216;margin:0;text-align:center">公開前デザイン確認版：候補の販売ページ観測値。今の価格・在庫・送料・写真許諾・広告帰属は未確認。購入保証なし。</p>
+<header class="lead-header"><div class="lead-inner"><a class="site" href="#top">定価で<span>買うな。</span></a><nav aria-label="メニュー"><a href="#product-finder">お得情報 今日</a><a href="#coupons">クーポン</a><a href='/wake-ari'>訳あり食品 激安</a><a href="#cards">カード特典</a><a href="#routes">買い方比較</a></nav></div></header>
+<p class="pr">※PR：このページにはアフィリエイト・紹介リンクを含みます。商品は各カードの確認日時点。最新条件は各公式ページでご確認ください。</p>
+
+<div class="wrap">
+<section class="lead-hero" id="top"><div class="lead-copy"><h1>暮らしに、<br>ちょっと得する<br>楽しみを。</h1><p>いつも買う食品や日用品を、クーポンやポイントでかしこく。無理なく、必要なものだけお得に買いましょう。</p><div class="hero-actions"><a class="lead-primary" href="#product-finder">今日のお得を見る</a><a class="lead-secondary" href="#routes">買い方を比較</a></div></div><figure class="lead-photo"><img src="hero.jpg" width="1536" height="1024" decoding="async" fetchpriority="high" alt="キッチンの猫"><figcaption>既存の猫の写真（モカ新版画像は統合待ち）</figcaption></figure></section>
+<section class="medama" aria-labelledby="medama-title"><h2 id="medama-title">今日の目玉</h2><div id="medama-product"></div><p id="medama-empty" class="meta">確認済み商品を読み込み中です。</p></section>
+<section id="tsuide" aria-labelledby="tsuide-title" style="margin:18px 0 34px"><h2 id="tsuide-title">ついでにどうぞ｜いつもの買い物も安く</h2><div class="grid" id="related-products"></div><p id="related-empty" class="meta">確認済み商品を読み込み中です。</p></section>
+<section id="product-finder" class="find-section"><h2 id="product-title">お得情報 今日のまとめ</h2><p class="meta">同一商品・同じ条件の送料込み価格が比較できる場合だけ割引率を表示します。</p><div class="find-filters" role="group" aria-label="商品カテゴリー"><button data-deal-category="all" aria-pressed="true">すべて</button><button data-deal-category="food" aria-pressed="false">食品</button><button data-deal-category="drink" aria-pressed="false">飲料</button><button data-deal-category="daily" aria-pressed="false">日用品</button><button data-deal-category="pet" aria-pressed="false">ペット</button><button data-deal-category="loss" aria-pressed="false">食品ロス</button><button data-deal-category="baby" aria-pressed="false">育児</button></div><label for="product-search" class="meta">商品名・容量で探す</label><input id="product-search" type="search" placeholder="例：猫砂、洗剤、カレー"><label for="product-sort" class="meta">並び順</label> <select id="product-sort"><option value="recommended">おすすめ順</option><option value="discount">割引率順</option><option value="price">価格順</option><option value="new">新着順</option></select> <button id="clear-product-search" type="button">リセット</button><p id="product-status" role="status" class="meta"></p><p class="shipping-hint">送料は商品・配送先で異なります。各カードの条件と販売店ページで確認してください。</p><div class="find-grid" id="product-grid"></div><p id="product-empty" class="find-empty" aria-live="polite">現在、確認済みの商品はありません。<a href="#coupons">クーポン情報</a>を見るか、<a href="#routes">購入ルートを比較</a>できます。</p><div class="find-actions"><a class="btn sm" id="yahoo-search" href="https://shopping.yahoo.co.jp/" target="_blank" rel="noopener noreferrer">Yahoo!で探す</a> <a class="btn sm" id="rakuten-search" href="https://search.rakuten.co.jp/" target="_blank" rel="noopener noreferrer">楽天市場で探す</a></div><noscript><p class="find-empty">商品価格の表示にはJavaScriptが必要です。確認日時を過ぎた価格の誤掲載を防ぐため、無効時は表示しません。</p></noscript></section><section id="live-search" class="find-section"><h2>販売店の商品検索結果</h2><p class="meta">Yahoo!商品検索の取得結果。掲載商品代・在庫表示であり、送料込み特売・最安値を保証しません。検証済み目玉とは別枠です。</p><p id="live-status" role="status" class="meta">検索情報は接続後に自動更新されます。</p><div class="find-grid" id="live-grid"></div></section><section id="wake-ari"><h2>訳あり食品・賞味期限間近の激安通販</h2><p class="meta">賞味期限間近・訳あり食品は、通常価格との差額と期限の注意を明記して紹介します。賞味期限は美味しく食べられる目安で消費期限とは違い、期限内に食べ切れる方だけ自己責任で。</p><a class='btn tool' href='/wake-ari'>訳あり食品・賞味期限間近の激安まとめを見る</a></section>
+<section id="coupons"><h2>クーポン・初回特典</h2><div class="grid"><div class="card" id="yahoo-promo" data-expires="2027-01-01T00:00:00+09:00"><div class="body"><h3>Yahoo!ショッピング</h3><p>初回・ごぶさた対象条件、利用期限・上限を確認。</p><a class="btn sm" href="https://yahoo.jp/NwvFyQ" target="_blank" rel="nofollow sponsored noopener noreferrer">対象クーポンを見る（PR）</a></div></div><div class="card"><div class="body"><h3>楽天24グループ</h3><p>対象店舗・最低購入額・送料・最新条件を確認。</p><a class="btn sm" href="https://hb.afl.rakuten.co.jp/ichiba/5b800a8a.e72640a4.5b800a8b.144de2be/?pc=https%3A%2F%2F24.rakuten.co.jp%2Fcampaign%2Fcoupon%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener noreferrer">クーポン一覧を見る（PR）</a></div></div></div><p class="meta">取得条件・成果対象は公式ページでご確認ください。</p></section>
+
+<section id="cards" class="compact-cards" aria-labelledby="card-compare-title">
+<div class="compact-heading"><h2 id="card-compare-title">カード発行特典</h2><p class="meta">同じカードでも、申込経路を比べる。</p></div>
+<div class="grid" id="card-comparison">
+<div class="card"><div class="body"><h3>楽天カード</h3><p class="meta">年会費永年無料</p><p class="integrated-cash" data-card-offer>5,000ポイント</p><p data-card-offer>公式：新規入会＋3回利用、e-NAVI登録、口座振替設定。2027/2/8 10時から利用条件変更予定。</p><a class="btn sm" href="https://www.rakuten-card.co.jp/" target="_blank" rel="noopener noreferrer">公式特典・条件を見る</a></div></div>
+<div class="card"><div class="body"><h3>三井住友カード（NL）</h3><p class="meta">年会費永年無料</p><p class="integrated-cash" data-card-offer>5,000円分</p><p data-card-offer>VポイントPayギフト。新規入会翌月末までにスマホのタッチ決済1回以上。指定カードの保有・発行履歴など除外条件あり。証券口座等の別特典は合算しない。</p><a class="btn sm" href="https://www.smbc-card.com/camp/00101/pop/smarttouch.jsp" target="_blank" rel="noopener noreferrer">公式特典・条件を見る</a></div></div>
+<div class="card"><div class="body"><h3>PayPayカード</h3><p class="meta">年会費永年無料</p><p class="integrated-cash" data-card-offer>5,000ポイント</p><p data-card-offer>対象のYahoo!サービス内ページからの新規入会限定（通常3,000＋期間限定2,000）。2027/2/1から期間限定分1,000へ変更予定。</p><a class="btn sm" href="https://www.paypay-card.co.jp/event/" target="_blank" rel="noopener noreferrer">公式特典・対象経路を見る</a></div></div>
+</div><p class="meta" id="card-freshness">公式掲載情報を2026年12月28日に確認。ポイントサイト経由の上乗せ金額は未確認。カードの発行には審査があります。</p><div class="card-aux"><p>カードが必要な方だけ、公式特典とポイントサイト経由の条件を比較してください。</p></div><article class="offer-card" aria-labelledby="rakuten-offer-title">
+<div class="offer-header"><div><h3 id="rakuten-offer-title">楽天カード</h3><p class="meta">通常カード・年会費無料</p></div><div class="official-bonus">公式特典・最新条件を確認</div></div>
+<p class="offer-date">最新の特典と対象条件は各公式ページで確認</p>
+<div class="route-select"><span class="route-select-label">ポイントサイト</span><div role="group" aria-label="ポイントサイトの登録状況" class="route-switch"><button type="button" data-mode="registered" aria-pressed="true">登録済み</button><button type="button" data-mode="new" aria-pressed="false">未登録</button></div></div>
+<div class="offer-routes" id="rakuten-routes">
+<a class="offer-route" data-provider="hapitas" data-existing-url="https://hapitas.jp/" data-referral-url="https://hapitas.jp/appinvite?i=10794288&amp;route=pcText" href="https://hapitas.jp/" target="_blank" rel="noopener noreferrer"><span class="route-name">ハピタス</span><span class="route-amount">最新条件を確認</span><span class="route-action">案件を探す →</span></a>
+<a class="offer-route" data-provider="moppy" data-existing-url="https://pc.moppy.jp/ad/detail.php?site_id=100822" data-referral-url="https://pc.moppy.jp/entry/invite.php?invite=nv5XA1ea" href="https://pc.moppy.jp/ad/detail.php?site_id=100822" target="_blank" rel="noopener noreferrer"><span class="route-name">モッピー</span><span class="route-amount">最新条件を確認</span><span class="route-action">案件を確認 →</span></a>
+</div>
+<p class="route-status" id="route-status" aria-live="polite">登録済みの方は案件ページから申し込んでください。</p>
+<p class="offer-shared">対象条件・付与額・期限は申込前に公式ページと案件ページで確認してください。</p>
+<details class="offer-details"><summary>条件の違い・注意事項</summary><p>初回発行・利用回数・口座設定・経由条件など、公式特典とポイントサイトの条件は別です。不要なカードの発行はおすすめしません。紹介者にも特典が入る場合があります。</p></details>
+<div class="compact-how" aria-label="申込の流れ"><ol class="compact-steps"><li><span class="step-index">1</span><span>経路を選ぶ</span></li><li><span class="step-index">2</span><span>案件から申込</span></li><li><span class="step-index">3</span><span>条件を達成</span></li></ol><p class="meta">申込前に条件・付与時期を確認し、対象案件から手続きしてください。</p></div>
+</article></section>
+
+<section id="routes" class="guide">
+<div><h2>買う前に、ひと手間。</h2><p>商品価格だけでなく、送料・クーポン・内容量をそろえると、実際に安いルートが見えてきます。ポイントは支払額と分けて計算します。</p><a class='btn tool' href='/price-route'>購入ルート比較を使う</a></div>
+<ol><li>同じ商品・容量を比較する</li><li>使えるクーポンと送料を確認する</li><li>ポイントは支払額と分けて計算する</li><li>条件が未確認のルートは最安にしない</li></ol>
+</section>
+
+<section id="points">
+<h2>ポイントの出口：現金にも、マイルへの交換も</h2>
+<p>貯めたポイントは現金やギフト券に交換できるほか、マイルに変えれば旅行にも使えます。マイルには必要数や空席、燃油サーチャージ・税金などの条件があるため、無料旅行を保証するものではありません。交換レート・最低交換額はサイトごとに違うため、貯める前に出口を確認しておくと無駄がありません。</p>
+</section>
+
+
+<section>
+<h2>よくある質問</h2>
+<details><summary>なぜポイントサイト経由だとポイントがもらえるの？</summary><p class="meta">カード会社が払う広告費の一部が、申込者にポイントとして還元される仕組みです。公式入会特典とは別枠で、経由した場合のみ上乗せされます。</p></details>
+<details><summary>ポイントが付かない失敗はある？</summary><p class="meta">あります。経由せず申し込む、途中で別サイトを開く、利用条件・期限を満たさない等が主な原因です。案件ページから一気に申込を完了させてください。</p></details>
+<details><summary>紹介リンクから登録すると何が違う？</summary><p class="meta">時期により、登録者側にも特典が上乗せされるキャンペーンがあります（特典・条件は各サイトで確認）。紹介者にも特典が入ります。条件は登録前に公式ページで確認を。</p></details>
+<details><summary>順位は報酬で決めている？</summary><p class="meta">いいえ。還元額と条件の軽さ（あなたの得）で並べています。条件が未確認のものは「未確認」と明記し、順位を付けません。</p></details>
+</section>
+
+<section>
+<h2>得する買い方の原則</h2>
+<p>①買う・申し込む前に経路を比べる（同じ案件でも還元が違う） ②対象者・利用条件を確認 ③ポイントは現金・マイルへの出口まで考える ④条件不明なものは不明のまま紹介しない。</p>
+
+</section>
+<section class="breathe" aria-labelledby="pause-title">
+<div><h2 id="pause-title">ひと息つこう。</h2><p>今日は何も買わなくても大丈夫。必要なものが安いときに、必要な分だけ。猫と一緒に、ゆっくりお買い物。</p><p>お得は急いで掴むものじゃなく、知っておいて、必要なときに使うもの。</p></div>
+<figure><img src="kitten.jpg" alt="柔らかい日差しの中で眠る子猫のイメージ" loading="lazy" width="720" height="480"><figcaption>写真はAI生成のイメージです</figcaption></figure>
+</section>
+
+</div>
+
+
+
+<footer id="preview-policy"><p>※PR：アフィリエイト・紹介リンクを含みます。条件が未確認のものは未確認と明記し、順位を付けません。</p>定価で買うな｜金額・条件は各掲載の確認日時点。最新条件は各公式ページをご確認ください。掲載内容により生じた損害について責任を負いかねます。</footer>
+
+<script src="catalog.js"></script><script src="integrated-ui.js"></script><script id="card-route-mode">
+(function(){const group=document.querySelector('.route-switch');if(!group)return;const links=[...document.querySelectorAll('#rakuten-routes .offer-route')];const status=document.querySelector('#route-status');const buttons=[...group.querySelectorAll('button')];function choose(mode){const isNew=mode==='new';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));links.forEach(a=>{if(isNew){a.href=a.dataset.referralUrl;a.target='_blank';a.rel='nofollow sponsored noopener';a.querySelector('.route-action').textContent='紹介リンクで無料登録 →';}else{a.href=a.dataset.existingUrl;a.target='_blank';a.rel='noopener noreferrer';a.querySelector('.route-action').textContent=a.dataset.provider==='hapitas'?'案件を探す →':'案件を確認 →';}});status.textContent=isNew?'未登録の方は紹介リンクから無料登録し、登録後に案件ページから申し込んでください。紹介者にも特典が入ります。':'登録済みの方は案件ページから申し込んでください。';}buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.mode)));choose('registered');})();
+</script></body>
+</html>
+
+
