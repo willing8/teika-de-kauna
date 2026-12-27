@@ -43,6 +43,14 @@ const DealCatalog=(()=>{
       score+=title.includes(token)?8:hits.some(w=>title.includes(w))?5:2;
     }return score;
   }
+  // Customer-value ranking: verified discount, observed demand, use frequency and review evidence.
+  // Usage and satisfaction are never fabricated from category or advertising payout.
+  function customerValue(r,ev,now){
+    const fresh=(url,time)=>https(url)&&stamp(time)&&Date.parse(time)<=now&&now-Date.parse(time)<86400000;
+    const usage=r.usageVerified===true&&fresh(r.usageSource,r.usageCheckedAt)&&Number.isFinite(r.usageScore)&&r.usageScore>=0&&r.usageScore<=100?r.usageScore:0;
+    const satisfaction=r.reviewVerified===true&&fresh(r.reviewSource,r.reviewCheckedAt)&&Number.isFinite(r.rating)&&r.rating>=0&&r.rating<=5&&Number.isSafeInteger(r.reviews)&&r.reviews>0?(r.rating/5)*100*r.reviews/(r.reviews+50):0;
+    return {usage,satisfaction,rank:Math.min(50,ev.percent??0)*.70+ev.demand*.30+usage*.20+satisfaction*.15};
+  }
   function select(rows,category='all',query='',now=Date.now(),sort='recommended'){
     const tokens=queryTokens(query);const raw=norm(query);const seen=new Map();
     for(const r of Array.isArray(rows)?rows:[]){
@@ -51,7 +59,7 @@ const DealCatalog=(()=>{
       if(raw.includes('送料無料')&&r.shipping!==0)continue;
       if(raw.includes('半額')&&!(ev.percent>=50))continue;
       const relevance=scoreQuery(r,tokens);if(relevance<0)continue;
-      const item={...r,cash:ev.cash,approvedAffiliate:ev.affiliate,verifiedSavings:ev.savings,verifiedPercent:ev.percent,relevance,demand:ev.demand,rank:ev.demand*.6+Math.min(50,ev.percent??0)*.6};
+      const item={...r,cash:ev.cash,approvedAffiliate:ev.affiliate,verifiedSavings:ev.savings,verifiedPercent:ev.percent,relevance,demand:ev.demand,...customerValue(r,ev,now)};
       const old=seen.get(r.id);if(!old||Date.parse(r.checkedAt)>Date.parse(old.checkedAt))seen.set(r.id,item);
     }
     return [...seen.values()].sort((a,b)=>{
@@ -63,6 +71,6 @@ const DealCatalog=(()=>{
     });
   }
   function intent(search){const p=new URLSearchParams(search);const category=p.get('category');return {query:(p.get('q')||'').slice(0,120),category:Object.hasOwn(CATEGORIES,category)?category:'all',sort:['price','discount','new'].includes(p.get('sort'))?p.get('sort'):'recommended'};}
-  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery});
+  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery,customerValue});
 })();
 if(typeof module!=='undefined')module.exports=DealCatalog;
