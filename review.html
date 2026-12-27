@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>定価で買うな。｜商品検索・確認版</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#f9f6ee;color:#25362b}header{background:#234b39;color:white;padding:18px 5%;font-weight:850;font-size:24px}header span{color:#f8c887}main{max-width:1060px;margin:auto;padding:24px 18px}h1{font-size:clamp(25px,5vw,43px);line-height:1.2;letter-spacing:-.05em;margin:10px 0}p{margin:6px 0}small{font-size:12px;color:#59675a}.notice{border:1px solid #d9cba8;background:#fff9e8;padding:12px;border-radius:10px;margin:15px 0}.search{background:#fff;padding:16px;border:1px solid #dddcd0;border-radius:16px;margin:20px 0}input,select,button{font:inherit;color:inherit;padding:10px;border:1px solid #c8d1c5;border-radius:9px;background:white}input{width:100%;font-size:16px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}button[aria-pressed=true]{background:#234b39;color:white}button{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid #dddcd0;border-radius:16px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.card h3{font-size:17px;line-height:1.4;margin:0}.category{font-size:12px;font-weight:700;color:#315c46}.price{font-size:clamp(23px,4.2vw,35px);font-weight:850;line-height:1.1;color:#b72b24}.ref{color:#78664a;font-size:12px}.ref strong{color:#ad352a;font-size:21px}.pending{font-size:12px;color:#78521a;border-top:1px solid #eee;padding-top:9px}.source{margin-top:auto;display:block;text-align:center;padding:10px 4px;border-radius:8px;background:#234b39;color:white;text-decoration:none;font-size:13px}.empty{border:1px solid #deded4;background:white;border-radius:12px;padding:16px}.foot{margin:26px 0;border-top:1px solid #ddd;padding:16px 0}.foot a{color:#315c46} @media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:10px}.card h3{font-size:14px}}
+</style></head><body><header>定価で<span>買うな。</span></header><main><small>非公開・実商品確認用 / 2026年12月27日調査</small><h1>欲しい商品から、<br>お得を探す。</h1><p>実際の販売ページで確認した候補を検索できます。</p><div class="notice">掲載審査中の候補です。価格は調査日時点・送料別条件あり。割引は販売店の表示価格比であり、最終支払総額の割引は未検証。商品画像・広告リンクは未認証のため表示していません。</div>
+<div class="search"><label for="q">商品名・キーワード</label><input id="q" placeholder="例：チョコ、ティッシュ、訳あり、半額"><div class="filters" id="filters"></div><label for="sort">並び順</label> <select id="sort"><option value="recommended">関連性</option><option value="price">商品価格が安い順</option><option value="reviews">レビュー件数順</option></select><p id="count" role="status"></p></div>
+<h2 id="title">調査済み商品候補</h2><section class="grid" id="grid"></section><p class="empty" id="empty" hidden>条件に一致する候補はありません。別のキーワードで検索してください。</p><div class="foot"><strong>収益導線の確認状況</strong><p>商品別の正規広告リンク：0件（要取得）。既存の楽天・Yahooクーポン広告リンクは本体ソースで維持。広告の帰属を確認するまで、ここでは販売元の通常リンクのみ使用しています。</p></div></main>
+<script>/* Dynamic shelf: approved evidence only; no requests or tracking. */
+const DealCatalog=(()=>{
+  const CATEGORIES={food:'食品',drink:'飲料',daily:'日用品',pet:'ペット',baby:'育児',loss:'訳あり・食品ロス'};
+  const aliases={ティッシュ:['ティッシュ','ティシュ','tissue'],洗剤:['洗剤','洗濯洗剤','アタック','アリエール','ナノックス','柔軟剤'],米:['米','こめ','ごはん','無洗米','精米'],飲料:['飲料','ドリンク','ジュース','お茶','コーヒー','水','炭酸'],訳あり:['訳あり','わけあり','賞味期限間近','食品ロス','在庫処分','廃番','旧包装','ギフト解体'],猫砂:['猫砂','ねこ砂','猫トイレ','キャットリター'],ラーメン:['ラーメン','カップ麺','カップラーメン','インスタント麺'],トイレットペーパー:['トイレットペーパー','トイレットロール','トイレット紙']};
+  const str=x=>typeof x==='string'&&x.trim().length>0;
+  const money=x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9;
+  const norm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).trim();
+  const https=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')}catch{return false}};
+  function stamp(x){if(typeof x!=='string')return false;const m=x.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:Z|[+-]\d{2}:\d{2})$/);if(!m||!Number.isFinite(Date.parse(x)))return false;const [y,mo,d,h,mi,se]=m.slice(1).map(Number);return y>=1000&&mo>=1&&mo<=12&&d>=1&&d<=new Date(Date.UTC(y,mo,0)).getUTCDate()&&h<=23&&mi<=59&&se<=59;}
+  function evaluate(r,now=Date.now()){
+    const errors=[];if(!Number.isFinite(now)||!r||typeof r!=='object')return {ok:false,errors:['入力不正']};
+    if(!str(r.id)||!str(r.title)||!Object.hasOwn(CATEGORIES,r.category)||!str(r.size))errors.push('商品ID・商品名・容量');
+    if(!str(r.shippingRegion)||!str(r.conditions)||r.shippingVerified!==true)errors.push('配送先・送料・購入条件');
+    if(!money(r.price)||r.price===0||!money(r.shipping)||!money(r.discount)||r.discount>r.price||r.taxIncluded!==true)errors.push('税込価格・送料・値引');
+    if(!https(r.source)||!https(r.merchantUrl)||r.evidenceChecked!==true||!str(r.verifiedBy))errors.push('販売店一次情報・受入');
+    if(!stamp(r.checkedAt)||Date.parse(r.checkedAt)>now||now-Date.parse(r.checkedAt)>=86400000)errors.push('確認時刻・24時間超過');
+    if(r.stock!==true||r.eligible!==true)errors.push('在庫・適用条件');
+    if(r.expiresAt!=null&&(!stamp(r.expiresAt)||Date.parse(r.expiresAt)<=now))errors.push('販売期限');
+    if(r.expiresAt==null&&r.saleEndUnknown!==true)errors.push('販売期限未確認');
+    if(r.discount>0&&(!str(r.discountConditions)||!stamp(r.expiresAt)))errors.push('値引・クーポン期限/条件');
+    if(!https(r.image)||r.imageApproved!==true)errors.push('実商品画像・使用許諾');
+    if(r.category==='loss'||r.perishable===true||r.foodExpiry!=null){
+      if(!stamp(r.foodExpiry)||!stamp(r.deliveryBy)||!str(r.foodExpiryType)||!['賞味期限','消費期限'].includes(r.foodExpiryType)||!(Date.parse(r.foodExpiry)>Math.max(now,Date.parse(r.deliveryBy)))||Date.parse(r.deliveryBy)<now)errors.push('食品期限・到着見込み');
+    }
+    if(errors.length)return {ok:false,errors};
+    const cash=r.price+r.shipping-r.discount;
+    if(cash<=0)return {ok:false,errors:['支払総額不正']};
+    const refOk=r.referenceSameItem===true&&r.referenceSameConditions===true&&r.referenceIncludesShipping===true&&money(r.referencePrice)&&r.referencePrice>cash&&https(r.comparisonUrl)&&str(r.referenceLabel)&&stamp(r.referenceCheckedAt)&&Date.parse(r.referenceCheckedAt)<=now&&now-Date.parse(r.referenceCheckedAt)<86400000;
+    const affiliate=r.affiliateApproved===true&&https(r.affiliateUrl)&&str(r.affiliateEvidence)?r.affiliateUrl:null;
+    const savings=refOk?r.referencePrice-cash:null;
+    // 需要は確認済みの根拠がある時のみ加点。広告報酬・提携有無は順位に使わない。
+    const demand=r.demandVerified===true&&https(r.demandSource)&&stamp(r.demandCheckedAt)&&Date.parse(r.demandCheckedAt)<=now&&now-Date.parse(r.demandCheckedAt)<86400000&&Number.isFinite(r.demandScore)&&r.demandScore>=0&&r.demandScore<=100?r.demandScore:0;
+    return {ok:true,cash,affiliate,savings,percent:refOk?Math.floor(100*savings/r.referencePrice):null,demand};
+  }
+  const noise=/激安|安い|最安値|最安|特売|お得|おすすめ|今日|送料無料|半額/g;
+  function queryTokens(query){return norm(query).replace(noise,' ').split(/[\s、,・／/]+/).filter(Boolean).slice(0,12)}
+  function scoreQuery(r,tokens){
+    if(!tokens.length)return 0;
+    const title=norm(r.title),all=norm([r.title,r.size,CATEGORIES[r.category],...(Array.isArray(r.tags)?r.tags:[])].join(' '));let score=0;
+    for(const token of tokens){
+      let words=[token];for(const [key,values] of Object.entries(aliases)){const group=[key,...values].map(norm);if(group.includes(token))words=group;}
+      const hits=words.filter(w=>all.includes(w));if(!hits.length)return -1;
+      score+=title.includes(token)?8:hits.some(w=>title.includes(w))?5:2;
+    }return score;
+  }
+  function select(rows,category='all',query='',now=Date.now(),sort='recommended'){
+    const tokens=queryTokens(query);const raw=norm(query);const seen=new Map();
+    for(const r of Array.isArray(rows)?rows:[]){
+      const ev=evaluate(r,now);if(!ev.ok)continue;
+      if(category!=='all'&&category!==r.category)continue;
+      if(raw.includes('送料無料')&&r.shipping!==0)continue;
+      if(raw.includes('半額')&&!(ev.percent>=50))continue;
+      const relevance=scoreQuery(r,tokens);if(relevance<0)continue;
+      const item={...r,cash:ev.cash,approvedAffiliate:ev.affiliate,verifiedSavings:ev.savings,verifiedPercent:ev.percent,relevance,demand:ev.demand,rank:ev.demand*.6+Math.min(50,ev.percent??0)*.6};
+      const old=seen.get(r.id);if(!old||Date.parse(r.checkedAt)>Date.parse(old.checkedAt))seen.set(r.id,item);
+    }
+    return [...seen.values()].sort((a,b)=>{
+      const relevance=b.relevance-a.relevance;if(relevance)return relevance;
+      if(sort==='price')return a.cash-b.cash||a.id.localeCompare(b.id);
+      if(sort==='discount')return (b.verifiedPercent??-1)-(a.verifiedPercent??-1)||b.rank-a.rank||a.id.localeCompare(b.id);
+      if(sort==='new')return Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);
+      return b.rank-a.rank||Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);
+    });
+  }
+  function intent(search){const p=new URLSearchParams(search);const category=p.get('category');return {query:(p.get('q')||'').slice(0,120),category:Object.hasOwn(CATEGORIES,category)?category:'all',sort:['price','discount','new'].includes(p.get('sort'))?p.get('sort'):'recommended'};}
+  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery});
+})();
+if(typeof module!=='undefined')module.exports=DealCatalog;
+</script><script>/* Private evidence review. Never use this feed for customer-facing sale cards. */
+const CandidateReview=(()=>{
+  const valid=r=>r&&r.id&&Object.hasOwn(DealCatalog.CATEGORIES,r.category)&&Number.isSafeInteger(r.price)&&r.price>0;
+  function select(items,category,query,sort){
+    const tokens=DealCatalog.queryTokens(query);
+    const raw=String(query).normalize('NFKC');
+    return items.filter(valid).filter(r=>category==='all'||r.category===category)
+      .filter(r=>!raw.includes('送料無料')||r.shippingVerified===true&&r.shipping===0)
+      .filter(r=>!raw.includes('半額')||r.referencePrice&&r.price<=r.referencePrice/2)
+      .map(r=>({...r,relevance:DealCatalog.scoreQuery(r,tokens)})).filter(r=>r.relevance>=0)
+      .sort((a,b)=>b.relevance-a.relevance||(sort==='price'?a.price-b.price:sort==='reviews'?b.reviews-a.reviews:a.id.localeCompare(b.id)));
+  }
+  return {select};
+})();
+if(typeof module!=='undefined')module.exports=CandidateReview;
+</script><script>
+const feed={"version":1,"observedDate":"2026-12-27","items":[{"id":"yahoo-choco-t0000092","title":"ごろごろアーモンドミルク 割れチョコ","category":"food","size":"400g（200g×2）","tags":["チョコレート","お菓子","スイーツ","訳あり"],"price":1999,"referencePrice":3998,"referenceLabel":"販売店表示の通常価格","listedShipping":"全国一律送料無料と表示。条件による例外あり。","shippingVerified":false,"expiresAt":"2027-01-07T19:59:00+09:00","dispatch":"1/8〜1/13発送予定","reviews":637,"rating":4.72,"merchantUrl":"https://store.shopping.yahoo.co.jp/bokunotamatebakoya/t0000092.html","affiliateUrl":null,"affiliateApproved":false,"imageApproved":false,"pending":["配送・在庫の確定","比較条件","画像使用許諾","商品別広告リンク"]},{"id":"yahoo-baum-100000123-3-4","title":"下町バームクーヘン スーパージャンボ3個","category":"food","size":"450g×3","tags":["バウムクーヘン","お菓子","スイーツ","訳あり"],"price":2730,"referencePrice":5460,"referenceLabel":"メーカー希望小売価格（販売店表示）","listedShipping":"東京都送料無料表示。北海道等の送料は未確認。","shippingVerified":false,"expiresAt":null,"dispatch":"12/29までに発送予定と表示（注文条件あり）","reviews":10487,"rating":4.52,"merchantUrl":"https://store.shopping.yahoo.co.jp/shitamachibaum/100000123-3-4.html","affiliateUrl":null,"affiliateApproved":false,"imageApproved":false,"pending":["地域送料・在庫","比較条件・終了日","画像使用許諾","商品別広告リンク"]},{"id":"yahoo-tissue-101-x005-4902011108552","title":"エリエール ティシュー ソフトパック","category":"daily","size":"160組×8パック×5（計40パック）","tags":["ティッシュ","ティッシュペーパー","紙製品","日用品","まとめ買い"],"price":4521,"referencePrice":null,"referenceLabel":null,"listedShipping":"商品ページは全国送料無料表示。店舗説明は北海道・沖縄・離島除外。","shippingVerified":false,"expiresAt":null,"dispatch":"12/27〜12/28発送予定と表示（注文条件あり）","reviews":0,"rating":null,"merchantUrl":"https://store.shopping.yahoo.co.jp/himejiryutsuu/101-x005-4902011108552.html","affiliateUrl":null,"affiliateApproved":false,"imageApproved":false,"pending":["送料の矛盾解消・在庫","同条件比較価格","画像使用許諾","商品別広告リンク"]}]};
+const input=document.querySelector('#q'),sort=document.querySelector('#sort'),filters=document.querySelector('#filters'),grid=document.querySelector('#grid'),empty=document.querySelector('#empty'),count=document.querySelector('#count'),title=document.querySelector('#title');
+const params=new URLSearchParams(location.search);let category=params.get('category')||'all';if(!Object.hasOwn(DealCatalog.CATEGORIES,category))category='all';input.value=params.get('q')||'';sort.value=['price','reviews'].includes(params.get('sort'))?params.get('sort'):'recommended';
+const el=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n},yen=x=>x.toLocaleString('ja-JP')+'円';
+for(const [id,name] of Object.entries({all:'すべて',...DealCatalog.CATEGORIES})){const b=el('button','',name);b.dataset.category=id;b.onclick=()=>{category=id;render()};filters.append(b)}
+function render(){const q=input.value.trim();const rows=CandidateReview.select(feed.items,category,q,sort.value);for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.category===category));title.textContent=q?'「'+q+'」の調査候補':category==='all'?'調査済み商品候補':DealCatalog.CATEGORIES[category]+'の調査候補';count.textContent=rows.length+'件 / '+feed.items.length+'件';grid.replaceChildren();empty.hidden=rows.length>0;
+for(const r of rows){const c=el('article','card');c.append(el('span','category',DealCatalog.CATEGORIES[r.category]+' / Yahoo!ショッピング'),el('h3','',r.title),el('p','',r.size),el('div','price',yen(r.price)));
+if(r.referencePrice){const ref=el('div','ref');ref.append(el('strong','',Math.floor(100*(r.referencePrice-r.price)/r.referencePrice)+'%OFF'),el('p','',r.referenceLabel+' '+yen(r.referencePrice)+' 比・送料未確定'));c.append(ref)}else c.append(el('p','ref','比較価格未確認・割引率なし'));
+c.append(el('small','',r.listedShipping),el('small','',r.dispatch),el('small','',r.expiresAt?'販売終了予定：'+new Date(r.expiresAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'販売終了日未確認'),el('small','',r.reviews?'レビュー '+r.reviews.toLocaleString('ja-JP')+'件 / '+r.rating:'レビューなし'),el('div','pending','公開前：'+r.pending.join('・')));
+const a=el('a','source','販売元を確認（非広告）');a.href=r.merchantUrl;a.target='_blank';a.rel='noopener noreferrer';c.append(a);grid.append(c)}
+try{const u=new URL(location.href);for(const [k,v] of [['q',q],['category',category==='all'?'':category],['sort',sort.value==='recommended'?'':sort.value]])v?u.searchParams.set(k,v):u.searchParams.delete(k);history.replaceState(null,'',u)}catch{}
+}
+input.oninput=render;sort.onchange=render;render();
+</script></body></html>
