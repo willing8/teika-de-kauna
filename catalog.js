@@ -32,7 +32,8 @@ const DealCatalog=(()=>{
     const demand=r.demandVerified===true&&https(r.demandSource)&&stamp(r.demandCheckedAt)&&Date.parse(r.demandCheckedAt)<=now&&now-Date.parse(r.demandCheckedAt)<86400000&&Number.isFinite(r.demandScore)&&r.demandScore>=0&&r.demandScore<=100?r.demandScore:0;
     return {ok:true,cash,affiliate,savings,percent:refOk?Math.floor(100*savings/r.referencePrice):null,demand};
   }
-  const noise=/激安|安い|最安値|最安|特売|お得|おすすめ|今日|送料無料|半額/g;
+  const noise=/激安|安い|最安値|最安|価格比較|比較|クーポン|くーぽん|割引率|割引|セール|せーる|特売|お得|おすすめ|今日|送料無料|半額/g;
+  function queryMode(query){const q=norm(query);return q.includes('くーぽん')?'coupon':q.includes('比較')?'compare':q.includes('最安')?'price':/特売|せーる|割引|半額/.test(q)?'deal':'all';}
   function queryTokens(query){return norm(query).replace(noise,' ').split(/[\s、,・／/]+/).filter(Boolean).slice(0,12)}
   function scoreQuery(r,tokens){
     if(!tokens.length)return 0;
@@ -52,12 +53,15 @@ const DealCatalog=(()=>{
     return {usage,satisfaction,rank:Math.min(50,ev.percent??0)*.70+ev.demand*.30+usage*.20+satisfaction*.15};
   }
   function select(rows,category='all',query='',now=Date.now(),sort='recommended'){
-    const tokens=queryTokens(query);const raw=norm(query);const seen=new Map();
+    const tokens=queryTokens(query);const raw=norm(query);const mode=queryMode(query);if(sort==='recommended'&&mode==='price')sort='price';if(sort==='recommended'&&mode==='deal')sort='discount';const seen=new Map();
     for(const r of Array.isArray(rows)?rows:[]){
       const ev=evaluate(r,now);if(!ev.ok)continue;
       if(category!=='all'&&category!==r.category)continue;
       if(raw.includes('送料無料')&&r.shipping!==0)continue;
       if(raw.includes('半額')&&!(ev.percent>=50))continue;
+      if(mode==='coupon'&&!(r.discount>0))continue;
+      if(mode==='compare'&&ev.percent===null)continue;
+      if(mode==='deal'&&!(ev.percent>0||r.discount>0))continue;
       const relevance=scoreQuery(r,tokens);if(relevance<0)continue;
       const item={...r,cash:ev.cash,approvedAffiliate:ev.affiliate,verifiedSavings:ev.savings,verifiedPercent:ev.percent,relevance,demand:ev.demand,...customerValue(r,ev,now)};
       const old=seen.get(r.id);if(!old||Date.parse(r.checkedAt)>Date.parse(old.checkedAt))seen.set(r.id,item);
@@ -71,6 +75,6 @@ const DealCatalog=(()=>{
     });
   }
   function intent(search){const p=new URLSearchParams(search);const category=p.get('category');return {query:(p.get('q')||'').slice(0,120),category:Object.hasOwn(CATEGORIES,category)?category:'all',sort:['price','discount','new'].includes(p.get('sort'))?p.get('sort'):'recommended'};}
-  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,scoreQuery,customerValue});
+  return Object.freeze({evaluate,select,intent,CATEGORIES,queryTokens,queryMode,scoreQuery,customerValue});
 })();
 if(typeof module!=='undefined')module.exports=DealCatalog;
