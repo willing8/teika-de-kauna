@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),Catalog=require('../catalo
 const arguments_=process.argv.slice(2);
 const input=arguments_[0],output=arguments_.find(a=>a.startsWith('--output='))?.slice(9)||path.join(__dirname,'../deals-data.json');
 if(!input||input.startsWith('--')){console.error('Usage: node tools/import-deals.cjs reviewed.json [--output=path] [--dry-run] [--allow-partial] [--allow-empty]');process.exit(2);}
-const allowed=['id','title','size','category','tags','price','shipping','discount','taxIncluded','shippingRegion','shippingVerified','conditions','discountConditions','source','merchantUrl','evidenceChecked','verifiedBy','checkedAt','stock','eligible','expiresAt','saleEndUnknown','image','imageApproved','perishable','foodExpiry','foodExpiryType','deliveryBy','referenceSameItem','referenceSameConditions','referenceIncludesShipping','referencePrice','comparisonUrl','referenceLabel','referenceCheckedAt','affiliateApproved','affiliateUrl','affiliateEvidence','demandVerified','demandSource','demandCheckedAt','demandScore'];
+const allowed=['id','title','size','category','tags','price','shipping','discount','taxIncluded','shippingRegion','shippingVerified','conditions','discountConditions','source','merchantUrl','evidenceChecked','verifiedBy','checkedAt','stock','eligible','expiresAt','saleEndUnknown','image','imageApproved','perishable','foodExpiry','foodExpiryType','deliveryBy','referenceSameItem','referenceSameConditions','referenceIncludesShipping','referencePrice','comparisonUrl','referenceLabel','referenceCheckedAt','affiliateApproved','affiliateUrl','affiliateEvidence','demandVerified','demandSource','demandCheckedAt','demandScore','usageVerified','usageSource','usageCheckedAt','usageScore','usageLabel','reviewVerified','reviewSource','reviewCheckedAt','rating','reviews'];
 const now=Date.now();
 try{
  const raw=JSON.parse(fs.readFileSync(input,'utf8')),rows=Array.isArray(raw)?raw:raw.items;
@@ -21,6 +21,9 @@ try{
    const clean=Object.fromEntries(allowed.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]]));
    if(ev.affiliate===null){delete clean.affiliateUrl;delete clean.affiliateEvidence;clean.affiliateApproved=false;}
    if(ev.savings===null){for(const k of ['referencePrice','referenceLabel','comparisonUrl','referenceCheckedAt','referenceSameItem','referenceSameConditions','referenceIncludesShipping'])delete clean[k];}
+   const value=Catalog.customerValue(clean,ev,now);
+   if(value.usage===0){for(const k of ['usageSource','usageCheckedAt','usageScore','usageLabel'])delete clean[k];clean.usageVerified=false;}
+   if(value.satisfaction===0){for(const k of ['reviewSource','reviewCheckedAt','rating','reviews'])delete clean[k];clean.reviewVerified=false;}
    approved.push(clean);
  }
  const result={version:1,generatedAt:new Date(now).toISOString(),items:approved};
