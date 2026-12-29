@@ -67,8 +67,10 @@ const DealCatalog=(()=>{
       const old=seen.get(r.id);if(!old||Date.parse(r.checkedAt)>Date.parse(old.checkedAt))seen.set(r.id,item);
     }
     return [...seen.values()].sort((a,b)=>{
-      const relevance=b.relevance-a.relevance;if(relevance)return relevance;
-      if(sort==='price')return a.cash-b.cash||a.id.localeCompare(b.id);
+      const relevance=b.relevance-a.relevance;
+      // Relevance is an eligibility filter; for price intent total cash is the first sort key.
+      if(sort==='price')return a.cash-b.cash||relevance||a.id.localeCompare(b.id);
+      if(relevance)return relevance;
       if(sort==='discount')return (b.verifiedPercent??-1)-(a.verifiedPercent??-1)||b.rank-a.rank||a.id.localeCompare(b.id);
       if(sort==='new')return Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);
       return b.rank-a.rank||Date.parse(b.checkedAt)-Date.parse(a.checkedAt)||a.id.localeCompare(b.id);

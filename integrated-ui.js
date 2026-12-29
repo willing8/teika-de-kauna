@@ -18,7 +18,11 @@ const IntegratedDeals=(()=>{
    return {feature,related,search,loss:select(data,'loss','','recommended',now,preview)};
  }
  function href(r,preview){let ad=!preview&&https(r.approvedAffiliate);const url=ad?r.approvedAffiliate:r.merchantUrl;return https(url)?{url,ad}:null}
- return {plan,select,isLoss,href,https,previewRatio};
+ function linkLabel(r,link){let host='';try{host=new URL(r.merchantUrl).hostname}catch{}
+   const name=host==='rakuten.co.jp'||host.endsWith('.rakuten.co.jp')?'楽天市場':host==='shopping.yahoo.co.jp'||host.endsWith('.shopping.yahoo.co.jp')?'Yahoo!ショッピング':null;
+   return name?r.title+'｜'+name+'で見る'+(link.ad?'（PR）':''):link.ad?'販売ページへ（PR）':'販売ページで確認';
+ }
+ return {plan,select,isLoss,href,https,previewRatio,linkLabel};
 })();
 if(typeof module!=='undefined')module.exports=IntegratedDeals;
 if(typeof document!=='undefined')(()=>{
@@ -27,6 +31,7 @@ if(typeof document!=='undefined')(()=>{
  const preview=typeof INTEGRATED_PREVIEW!=='undefined'&&INTEGRATED_PREVIEW.preview===true;
  const page=document.body.dataset.page,home=page==='home',filters=[...document.querySelectorAll('[data-deal-category]')];
  const initialQuery=()=>{const p=new URLSearchParams(location.search);if(!p.has('q')&&document.body.dataset.intentQuery)p.set('q',document.body.dataset.intentQuery);if(!p.has('category')&&document.body.dataset.intentCategory)p.set('category',document.body.dataset.intentCategory);return DealCatalog.intent(p.toString())};
+ let hasReadySnapshot=false;
  let liveData=[],liveState='waiting',data=preview?INTEGRATED_PREVIEW.items:[],state=preview?'ready':'loading',intent=initialQuery();
  if(home){$('product-search').value=intent.query;$('product-sort').value=intent.sort;if(preview)$('preview-banner').hidden=false}
  function note(x){return el('p','integrated-note',x)}
@@ -36,8 +41,8 @@ if(typeof document!=='undefined')(()=>{
    const img=preview?r.previewImage:r.image;
    if(IntegratedDeals.https(img)){const pic=el('img');pic.src=img;pic.alt=r.title;pic.loading=featured?'eager':'lazy';pic.referrerPolicy='no-referrer';pic.addEventListener('error',()=>{pic.remove();photo.append(note('商品写真は販売ページで確認'))},{once:true});photo.append(pic)}else photo.append(note('商品写真は販売ページで確認'));
    const pct=preview?r.previewRatio:r.verifiedPercent;
-   if(pct!==null&&pct!==undefined&&pct>0){const badge=el('span','integrated-badge');badge.append(el('strong','',pct+'%'),el('span','',preview?'表示価格比':'送料込OFF'));photo.append(badge)}
    const body=el('div','body');body.append(el(featured?'h3':'h3','',r.title),note(r.size));
+   if(pct!==null&&pct!==undefined&&pct>0){const badge=el('span','integrated-badge');badge.append(el('strong','',pct+'%'),el('span','',preview?'表示価格比':'送料込OFF'));body.append(badge)}
    const ref=preview?r.referencePrice:r.verifiedPercent!==null?r.referencePrice:null;
    if(ref&&pct>0){const comp=el('p','compare-price');comp.append(el('span','',preview?'販売店表示参考：':'比較総額：'),el('s','',yen(ref)));body.append(comp)}
    body.append(el('p','integrated-cash',yen(preview?r.price:r.cash)),el('p','price-context',preview?'掲載商品代・送料要確認':'税込・送料込み'));
@@ -55,7 +60,7 @@ if(typeof document!=='undefined')(()=>{
    if(r.expiresAt)detail.append(note('販売期限：'+date(r.expiresAt)));
    if(!preview){const a=el('a','find-link','確認根拠');a.href=r.source;a.rel='noopener noreferrer';a.target='_blank';detail.append(a)}
    body.append(detail);
-   const link=IntegratedDeals.href(r,preview);if(link){const a=el('a','btn sm',link.ad?'販売ページへ（PR）':'販売ページで確認');a.href=link.url;a.rel=link.ad?'nofollow sponsored noopener noreferrer':'noopener noreferrer';a.target='_blank';body.append(a)}
+   const link=IntegratedDeals.href(r,preview);if(link){const a=el('a','btn sm',IntegratedDeals.linkLabel(r,link));a.href=link.url;a.rel=link.ad?'nofollow sponsored noopener noreferrer':'noopener noreferrer';a.target='_blank';body.append(a)}
    article.append(photo,body);return article;
  }
  function message(){return state==='loading'?'読み込み中…':state==='error'?'更新情報を取得できません。有効な確認情報のみ表示しています。':'現在、条件を確認できた商品はありません。販売店検索やクーポンをご利用ください。'}
@@ -99,9 +104,16 @@ if(typeof document!=='undefined')(()=>{
  if(home){$('product-search').addEventListener('input',()=>{intent.query=$('product-search').value.slice(0,120);change()});$('product-sort').addEventListener('change',()=>{intent.sort=$('product-sort').value;change()});for(const b of filters)b.addEventListener('click',()=>{intent.category=b.dataset.dealCategory;change()});$('clear-product-search').addEventListener('click',()=>{intent={query:'',category:'all',sort:'recommended'};$('product-search').value='';$('product-sort').value='recommended';change()});window.addEventListener('popstate',()=>{intent=initialQuery();$('product-search').value=intent.query;$('product-sort').value=intent.sort;render()})}
  async function refresh(){try{
    let r=await fetch('/api/approved-deals',{cache:'no-store'}),j;
-   if(r.status===404){r=await fetch('/deals-data.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP');j=await r.json()}
-   else {if(!r.ok)throw Error('HTTP');j=await r.json();if(j.state==='disabled'){r=await fetch('/deals-data.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP');j=await r.json()}}
-   if(j.version!==1||!Array.isArray(j.items))throw Error('format');data=j.items;state='ready';
+   if(r.status!==404){if(!r.ok)throw Error('HTTP');j=await r.json()}
+   const fallback=r.status===404||j?.state==='disabled'||j?.state==='waiting';
+   if(fallback){
+     // Only bootstrap before the first authoritative snapshot; never revive seed after a ready response.
+     if(hasReadySnapshot){state='error';render();return;}
+     r=await fetch('/deals-data.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP');j=await r.json();
+   }
+   if(j?.version!==1||!Array.isArray(j.items))throw Error('format');
+   if(!fallback){if(j.state!==undefined&&j.state!=='ready')throw Error('state');hasReadySnapshot=true;}
+   data=j.items;state='ready';
    if($('last-updated')&&j.generatedAt)$('last-updated').textContent='確認済み商品データの更新：'+date(j.generatedAt);
  }catch{state='error'}render()}
  render();if(!preview){refresh();refreshLive();setInterval(refresh,300000);if(home)setInterval(refreshLive,300000)}setInterval(render,60000);
