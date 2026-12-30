@@ -10,9 +10,12 @@ const IntegratedDeals=(()=>{
    const raw=String(q).normalize('NFKC'),tokens=C.queryTokens(q);
    return data.filter(r=>validPreview(r,now)&&(cat==='all'||cat==='loss'&&isLoss(r)||r.category===cat)&&(!raw.includes('送料無料')||r.shippingVerified===true&&r.shipping===0)&&(!raw.includes('半額')||previewRatio(r)>=50)&&C.scoreQuery(r,tokens)>=0).map(r=>({...r,relevance:C.scoreQuery(r,tokens),previewRatio:previewRatio(r)})).sort((a,b)=>b.relevance-a.relevance||(sort==='price'?a.price-b.price:sort==='discount'?(b.previewRatio??-1)-(a.previewRatio??-1):sort==='new'?Date.parse(b.observedAt)-Date.parse(a.observedAt):(b.previewRatio??0)-(a.previewRatio??0)||(b.reviews??0)-(a.reviews??0))||a.id.localeCompare(b.id))
  }
+ function headlineEligible(r){return r.headlineEligible===true&&typeof r.headlineReason==='string'&&r.headlineReason.trim().length>0;}
+ function priceContext(r,preview){return preview?'掲載商品代・送料要確認':'税込・送料込み（配送先：'+r.shippingRegion+'）';}
  function plan(data,now,preview,category='all',query='',sort='recommended'){
    const all=select(data,category,query,sort,now,preview);
-   const feature=preview?all.find(r=>r.id==='otameshi-mizkan-4902106856214-12')||all[0]:all.find(r=>r.verifiedPercent!==null&&r.verifiedPercent>0&&r.demand>0)||all.find(r=>r.verifiedPercent!==null&&r.verifiedPercent>0)||all[0];
+   const staples=all.filter(headlineEligible);
+   const feature=preview?all.find(r=>r.id==='otameshi-mizkan-4902106856214-12')||all[0]:staples.find(r=>r.verifiedPercent!==null&&r.verifiedPercent>0&&r.demand>0)||staples.find(r=>r.verifiedPercent!==null&&r.verifiedPercent>0)||staples[0];
    const related=all.filter(r=>r.id!==feature?.id).slice(0,2);
    const search=select(data,category,query,sort,now,preview);
    return {feature,related,search,loss:select(data,'loss','','recommended',now,preview)};
@@ -22,7 +25,7 @@ const IntegratedDeals=(()=>{
    const name=host==='rakuten.co.jp'||host.endsWith('.rakuten.co.jp')?'楽天市場':host==='shopping.yahoo.co.jp'||host.endsWith('.shopping.yahoo.co.jp')?'Yahoo!ショッピング':null;
    return name?r.title+'｜'+name+'で見る'+(link.ad?'（PR）':''):link.ad?'販売ページへ（PR）':'販売ページで確認';
  }
- return {plan,select,isLoss,href,https,previewRatio,linkLabel};
+ return {plan,select,isLoss,href,https,previewRatio,linkLabel,headlineEligible,priceContext};
 })();
 if(typeof module!=='undefined')module.exports=IntegratedDeals;
 if(typeof document!=='undefined')(()=>{
@@ -45,7 +48,7 @@ if(typeof document!=='undefined')(()=>{
    if(pct!==null&&pct!==undefined&&pct>0){const badge=el('span','integrated-badge');badge.append(el('strong','',pct+'%'),el('span','',preview?'表示価格比':'送料込OFF'));body.append(badge)}
    const ref=preview?r.referencePrice:r.verifiedPercent!==null?r.referencePrice:null;
    if(ref&&pct>0){const comp=el('p','compare-price');comp.append(el('span','',preview?'販売店表示参考：':'比較総額：'),el('s','',yen(ref)));body.append(comp)}
-   body.append(el('p','integrated-cash',yen(preview?r.price:r.cash)),el('p','price-context',preview?'掲載商品代・送料要確認':'税込・送料込み'));
+   body.append(el('p','integrated-cash',yen(preview?r.price:r.cash)),el('p','price-context',IntegratedDeals.priceContext(r,preview)));
    if(!preview&&r.verifiedSavings>0)body.append(el('p','value-line savings-line',yen(r.verifiedSavings)+'お得'));
    if(preview&&r.unitLabel)body.append(el('p','value-line',r.unitLabel));
    if(preview&&Number.isFinite(r.rating)&&Number.isInteger(r.reviews)&&r.reviews>0)body.append(el('p','rating-line','★ '+r.rating.toFixed(2)+' / 5（'+r.reviews.toLocaleString('ja-JP')+'件・販売店表示）'));
@@ -83,10 +86,10 @@ if(typeof document!=='undefined')(()=>{
      const active=!!intent.query.trim()||intent.category!=='all';
      document.body.dataset.searchIntent=String(active);
      const mode=DealCatalog.queryMode(intent.query);
-     const modeLabel={price:'支払総額が安い順（確認済みの範囲）',coupon:'適用条件を確認したクーポン',compare:'同一商品・同条件の価格比較',deal:'確認済み特売・値引き',all:'確認済み商品'};
+     const modeLabel={price:'配送先別・支払総額が安い順（確認済みの範囲）',coupon:'適用条件を確認したクーポン',compare:'同一商品・同条件の価格比較',deal:'確認済み特売・値引き',all:'確認済み商品'};
      if($('intent-summary'))$('intent-summary').textContent=active?modeLabel[mode]:'';
      if($('product-title'))$('product-title').textContent=active?(intent.query.trim()?intent.query.trim()+' のお得情報':DealCatalog.CATEGORIES[intent.category]+'のお得情報'):'特売を探す';
-     $('medama-product').replaceChildren(...(model.feature?[card(model.feature,true)]:[]));$('medama-empty').hidden=!!model.feature;$('medama-empty').textContent=message();
+     $('medama-product').replaceChildren(...(model.feature?[card(model.feature,true)]:[]));$('medama-empty').hidden=!!model.feature;$('medama-empty').textContent=model.search.length&&!model.feature?'日常消費・定番品の目玉は確認中です。その他の商品は下でご覧ください。':message();
      $('related-products').replaceChildren(...model.related.map(r=>card(r)));$('related-empty').hidden=true;$('related-empty').textContent=message();
      $('product-grid').replaceChildren(...model.search.map(r=>card(r)));$('product-empty').hidden=model.search.length>0;$('product-empty').textContent=message();
      $('product-status').textContent=(preview?'未受入候補：':state==='error'?'更新失敗・有効商品：':'確認済み商品：')+model.search.length+'件';

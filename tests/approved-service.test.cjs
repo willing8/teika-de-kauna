@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),A=require('../lib/approved-service.cjs'),I=require('../integrated-ui.js');
 const now=Date.parse('2026-12-29T00:00:00Z'),t='2026-12-28T23:00:00Z';
-const base={id:'test-a',title:'TEST ONLY A',size:'1個',category:'daily',price:1000,shipping:0,discount:0,taxIncluded:true,shippingRegion:'fixture',shippingVerified:true,conditions:'fixture',source:'https://example.com/proof',merchantUrl:'https://example.com/sku',evidenceChecked:true,verifiedBy:'test',checkedAt:t,stock:true,eligible:true,saleEndUnknown:true,image:'https://example.com/test.png',imageApproved:true};
+const base={id:'test-a',title:'TEST ONLY A',size:'1個',category:'daily',headlineEligible:true,headlineReason:'fixture staple',price:1000,shipping:0,discount:0,taxIncluded:true,shippingRegion:'fixture',shippingVerified:true,conditions:'fixture',source:'https://example.com/proof',merchantUrl:'https://example.com/sku',evidenceChecked:true,verifiedBy:'test',checkedAt:t,stock:true,eligible:true,saleEndUnknown:true,image:'https://example.com/test.png',imageApproved:true};
 const key='fixture-validation-only-32-character-token';
 function mem(){let data=null,etag=null,n=0;return {get:async()=>data,getWithMetadata:async()=>data?{data,etag}:null,setJSON:async(k,d,o)=>{if(o.onlyIfNew&&data||o.onlyIfMatch&&o.onlyIfMatch!==etag)return {modified:false};data=d;etag=String(++n);return{modified:true}}}}
 const ctx={deploy:{context:'production',published:true}},preview={deploy:{context:'deploy-preview',published:false}};

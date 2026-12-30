@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const Catalog=require('../catalog.js'),I=require('../integrated-ui.js'),S=require('../lib/search-feed.cjs'),review=require('../integrated-review-data.json');
 const now=Date.parse('2026-12-28T07:00:00+09:00');
-const base={id:'test',title:'テスト 猫砂',size:'テスト容量',category:'pet',tags:['猫砂','訳あり'],price:1000,shipping:200,discount:0,taxIncluded:true,shippingRegion:'テスト地域',shippingVerified:true,conditions:'テスト条件',source:'https://example.com/a',merchantUrl:'https://example.com/organic',evidenceChecked:true,verifiedBy:'fixture',checkedAt:'2026-12-28T06:00:00+09:00',stock:true,eligible:true,saleEndUnknown:true,image:'https://example.com/img',imageApproved:true,foodExpiry:'2027-01-31T23:59:59+09:00',foodExpiryType:'賞味期限',deliveryBy:'2026-12-29T12:00:00+09:00',referencePrice:2400,referenceLabel:'同一条件参考',referenceSameItem:true,referenceSameConditions:true,referenceIncludesShipping:true,referenceCheckedAt:'2026-12-28T06:00:00+09:00',comparisonUrl:'https://example.com/ref',affiliateApproved:true,affiliateEvidence:'fixture',affiliateUrl:'https://example.com/ad'};
+const base={id:'test',title:'テスト 猫砂',size:'テスト容量',category:'pet',headlineEligible:true,headlineReason:'fixture staple',tags:['猫砂','訳あり'],price:1000,shipping:200,discount:0,taxIncluded:true,shippingRegion:'テスト地域',shippingVerified:true,conditions:'テスト条件',source:'https://example.com/a',merchantUrl:'https://example.com/organic',evidenceChecked:true,verifiedBy:'fixture',checkedAt:'2026-12-28T06:00:00+09:00',stock:true,eligible:true,saleEndUnknown:true,image:'https://example.com/img',imageApproved:true,foodExpiry:'2027-01-31T23:59:59+09:00',foodExpiryType:'賞味期限',deliveryBy:'2026-12-29T12:00:00+09:00',referencePrice:2400,referenceLabel:'同一条件参考',referenceSameItem:true,referenceSameConditions:true,referenceIncludesShipping:true,referenceCheckedAt:'2026-12-28T06:00:00+09:00',comparisonUrl:'https://example.com/ref',affiliateApproved:true,affiliateEvidence:'fixture',affiliateUrl:'https://example.com/ad'};
 test('same data drives hero, search, loss; verification failure removes all simultaneously',()=>{let m=I.plan([base],now,false);assert.equal(m.feature.cash,1200);assert.equal(m.feature.verifiedPercent,50);assert.equal(m.search.length,1);assert.equal(m.loss.length,1);for(const bad of [{...base,stock:false},{...base,shippingVerified:false},{...base,checkedAt:'2026-12-26T06:00:00+09:00'},{...base,expiresAt:'2026-12-28T06:00:00+09:00'},{...base,foodExpiry:'2026-12-28T06:00:00+09:00'}]){m=I.plan([bad],now,false);assert.equal(m.feature,undefined);assert.equal(m.search.length,0);assert.equal(m.loss.length,0);assert.equal(m.related.length,0)}});
 test('rank does not depend on affiliate; reference same conditions only; URL fallback',()=>{const a=I.plan([{...base,referenceSameConditions:false,affiliateApproved:false}],now,false).feature;assert.equal(a.verifiedPercent,null);assert.deepEqual(I.href(a,false),{url:base.merchantUrl,ad:false});assert.deepEqual(I.href(I.plan([base],now,false).feature,false),{url:base.affiliateUrl,ad:true})});
 test('preview snapshot is never admitted to production',()=>{assert.equal(I.plan(review.items,now,false).search.length,0);const m=I.plan(review.items,now,true);assert.equal(m.feature.id,'otameshi-mizkan-4902106856214-12');assert.equal(m.related.length,2);assert.equal(I.plan(review.items,now,true,'pet','猫砂').search.length,2);assert.equal(I.href(m.feature,true).ad,false)});
@@ -27,4 +27,18 @@ test('cold start waiting loads validated seed, then ready snapshot supersedes it
 test('楽天の商品広告は商品名とリンク先モールを明記',()=>{
  assert.equal(I.linkLabel({...base,title:'猫砂5L×4',merchantUrl:'https://item.rakuten.co.jp/shop/item/'},{ad:true}),'猫砂5L×4｜楽天市場で見る（PR）');
  assert.equal(I.linkLabel({...base,title:'猫砂5L×4',merchantUrl:'https://store.shopping.yahoo.co.jp/shop/item.html'},{ad:true}),'猫砂5L×4｜Yahoo!ショッピングで見る（PR）');
+});
+test('only explicitly reviewed staples may be featured; treats remain secondary and searchable',()=>{
+ const a={...base,id:'detergent',category:'daily',title:'洗剤',price:1000,referencePrice:1500,tags:[],headlineEligible:true,headlineReason:'定番洗剤'};
+ const b={...base,id:'chocolate',category:'food',title:'割れチョコ',price:1000,referencePrice:2400,tags:[],headlineEligible:false};
+ const i=I.plan([a,b],now,false);assert.equal(i.feature.id,'detergent');assert.equal(i.related[0].id,'chocolate');assert.equal(i.search.length,2);
+ const c=I.plan([b],now,false);assert.equal(c.feature,undefined);assert.equal(c.related[0].id,'chocolate');assert.equal(c.search.length,1);
+});
+test('送料込み金額は地域別、配送先を見せる',()=>{
+ const a={...base,id:'sapporo',price:2850,shipping:300,shippingRegion:'札幌市',title:'猫砂'};
+ const b={...base,id:'tokyo',price:2800,shipping:0,shippingRegion:'東京都',title:'猫砂'};
+ const c={...a,id:'sapporo-cheap',price:2650};
+ const items=I.plan([a,b,c],now,false,'pet','猫砂 最安値').search;
+ assert.equal(items.filter(x=>x.shippingRegion==='札幌市')[0].id,'sapporo-cheap');assert.ok(Math.abs(items.findIndex(x=>x.id==='sapporo')-items.findIndex(x=>x.id==='sapporo-cheap'))===1);
+ assert.equal(I.priceContext(a,false),'税込・送料込み（配送先：札幌市）');
 });
