@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://teika-de-kauna.netlify.app/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow">
-<link rel="icon" href="hero.jpg">
+<link rel="icon" href="https://teika-de-kauna.netlify.app/hero.jpg">
 <style>body{font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:#faf8f2;color:#242d26;line-height:1.7;margin:0}.wrap{max-width:860px;margin:auto;padding:20px}h1{font-size:clamp(24px,5vw,38px);line-height:1.35}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin:20px 0}.card img{width:100%;height:auto;border-radius:12px}.photo-wrap{position:relative}.off-circle{position:absolute;top:-10px;right:-6px;width:92px;height:92px;border-radius:50%;background:#c0392b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;transform:rotate(8deg);box-shadow:0 4px 14px rgba(192,57,43,.45);border:3px solid #fff}.off-circle .pct{font-size:28px}.off-circle .off{font-size:14px;letter-spacing:.08em}.price-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.price-main s{color:#8a8f88;font-size:19px;font-weight:700}.price-main .final{color:#c0392b;font-size:42px;font-weight:900;line-height:1.1}details{font-size:14px;color:#4a5449}details summary{cursor:pointer;font-weight:800;color:#315c46;padding:6px 0}.price{font-size:38px;font-weight:900;color:#c0392b}.flow{background:#fff7e6;border:1px solid #e6c65c;border-radius:8px;padding:10px 12px;font-weight:800}.badge{display:inline-block;background:#315c46;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 5px 5px 0}.badge.red{background:#c0392b}.btn{display:block;text-align:center;background:#c0392b;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:12px;margin:14px 0}.warn{background:#fdecea;border:1px solid #e6a19c;border-radius:10px;padding:12px 14px;font-size:14px}.meta{font-size:13px;color:#555}a{color:#305a45}</style>
 <style id="popular-v1">
 .fresh-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#315c46;color:#fff;font-weight:800;font-size:14px;padding:10px 14px;text-align:center}
@@ -105,6 +105,7 @@ body{padding-bottom:64px}
 <script id="deadline-countdown">
 (function(){function fmt(ms){if(ms<=0)return '期限切れ・要再確認';var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);if(d>0)return 'あと'+d+'日'+h+'時間';var m=Math.floor(ms%3600000/60000);return 'あと'+h+'時間'+m+'分';}
 function tick(){var now=Date.now();document.querySelectorAll('[data-deadline]').forEach(function(el){var t=Date.parse(el.dataset.deadline);if(!isFinite(t))return;var ms=t-now;el.textContent=fmt(ms);el.classList.toggle('soon',ms>0&&ms<3*86400000);el.classList.toggle('ok',ms>=3*86400000);});}
+document.querySelectorAll('[data-expires]').forEach(function(el){var t=Date.parse(el.dataset.expires);if(isFinite(t)&&t<=Date.now())el.style.display='none';});
 tick();setInterval(tick,60000);})();
 </script>
 </body></html>
